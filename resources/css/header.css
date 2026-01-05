@@ -1,0 +1,244 @@
+/* ====== HEADER ====== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #03428B !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 48px;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 90px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    height: 55px;
+}
+
+.logo-img img {
+    height: 55px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* ====== NAV MENU ====== */
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    align-items: center;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.dropdown li {
+    list-style: none;
+}
+
+.nav-links a:hover {
+    color: #F8C300;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.has-dropdown > a::after {
+    content: "▾";
+    margin-left: 6px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.has-dropdown:hover > a::after {
+    transform: rotate(-180deg);
+}
+
+.dropdown {
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    min-width: 200px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border: 1px solid #e0e0e0;
+    padding: 8px 0;
+    margin-top: -1px;
+}
+
+.nav-links li:hover > .dropdown {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown a {
+    color: #333;
+    padding: 12px 20px;
+    display: block;
+    text-align: center;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.dropdown li:last-child a {
+    border-bottom: none;
+}
+
+.dropdown a:hover {
+    background: #f5f5f5;
+    color: #F8C300;
+}
+
+/* ====== SEARCH ====== */
+.search-container {
+    position: relative;
+    flex-shrink: 0;
+    margin-left: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-box-container {
+    width: 0;
+    overflow: hidden;
+    transition: width 0.3s ease;
+}
+
+.search-container.active .search-box-container {
+    width: 300px;
+}
+
+.search-box {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 12px 20px 12px 45px;
+    color: white;
+    font-size: 15px;
+    width: 250px;
+}
+
+.search-box::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ====== AKSESIBILITAS MENGGANTUNG ====== */
+.accessibility-floating {
+    position: fixed;
+    top: 91px; /* sejajar bawah header */
+    right: 48px;
+    z-index: 1000;
+}
+
+.access-btn {
+    background: #FFFFFF;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.access-btn:hover {
+    /* background: #FFD700; */
+    transform: scale(1.05);
+}
+
+/* Ikon di tombol aksesibilitas */
+.access-icon {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+/* Dropdown Aksesibilitas */
+.access-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    min-width: 200px;
+}
+
+.accessibility-floating:hover .access-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.access-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    color: #333;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.access-dropdown button:hover {
+    background: rgba(255,255,255,0.2);
+    color: #F8C300;
+}
+
+/* Mode Kontras Tinggi */
+body.high-contrast {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+body.high-contrast a {
+    color: #FFD700 !important;
+}
+
+body.high-contrast header,
+body.high-contrast footer {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+/* Header Responsive */
+@media (max-width: 968px) {
+    .nav-links { display: none; }
+}
