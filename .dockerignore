@@ -1,0 +1,28 @@
+# Dibangun ulang di dalam image
+node_modules
+vendor
+public/build
+
+# JANGAN ikut: penanda server Vite dev. Bila ikut ke server, @vite() menunjuk
+# ke localhost:5173 dan SELURUH CSS/JS situs mati.
+public/hot
+
+# Rahasia dan berkas lokal
+.env
+.env.*
+!.env.example
+public/storage
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*.php
+
+# Tidak diperlukan saat runtime
+.git
+.github
+.claude
+tests
+phpunit.xml
+README.md
+*.md

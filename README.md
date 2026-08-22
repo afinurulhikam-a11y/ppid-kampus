@@ -49,7 +49,129 @@ composer deploy
 Script itu menghapus `public/hot`, memasang dependensi tanpa paket pengembangan, menjalankan
 migration, membuat symlink storage, membangun aset, lalu menyimpan cache konfigurasi dan route.
 
-### Konfigurasi web server
+### Deploy ke Railway
+
+Project ini menyertakan `Dockerfile` dan `railway.json`, jadi Railway langsung
+membangunnya tanpa konfigurasi tambahan. Seluruh situs — halaman publik dan
+panel admin — dilayani satu service; tidak ada frontend terpisah yang perlu
+di-hosting di tempat lain.
+
+**1. Buat project dan database**
+
+Di Railway: *New Project* → *Deploy from GitHub repo* → pilih repo ini. Lalu
+tambahkan database dengan *New* → *Database* → *MySQL*.
+
+**2. Isi environment variables**
+
+Buka service aplikasi → tab *Variables*. Nilai `${{MySQL.*}}` merujuk otomatis
+ke database yang tadi dibuat, jadi salin apa adanya:
+
+```
+APP_NAME=PPID Polines
+APP_ENV=production
+APP_DEBUG=false
+APP_KEY=            # isi hasil: php artisan key:generate --show
+APP_URL=            # isi domain Railway setelah langkah 4
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=id
+
+DB_CONNECTION=mysql
+DB_HOST=${{MySQL.MYSQLHOST}}
+DB_PORT=${{MySQL.MYSQLPORT}}
+DB_DATABASE=${{MySQL.MYSQLDATABASE}}
+DB_USERNAME=${{MySQL.MYSQLUSER}}
+DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+
+SESSION_DRIVER=database
+SESSION_SECURE_COOKIE=true
+CACHE_STORE=database
+QUEUE_CONNECTION=sync
+
+LOG_CHANNEL=stack
+LOG_STACK=daily
+LOG_LEVEL=warning
+
+RECAPTCHA_SITE_KEY=
+RECAPTCHA_SECRET=
+RECAPTCHA_MIN_SCORE=0.5
+
+PPID_EMAIL=
+MAIL_MAILER=smtp
+MAIL_HOST=
+MAIL_PORT=587
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_FROM_ADDRESS=ppid@polines.ac.id
+MAIL_FROM_NAME=PPID Polines
+```
+
+`SESSION_DRIVER=database` dipilih, bukan `file`: sesi yang disimpan sebagai
+berkas ikut hilang setiap kontainer dibuat ulang, dan admin akan terlempar
+keluar dari panel. Tabelnya sudah dibuat oleh migration bawaan.
+
+**3. Pasang volume untuk gambar berita**
+
+Gambar yang diunggah lewat panel admin disimpan ke disk, bukan ke database.
+Tanpa volume, gambar hilang setiap kali deploy ulang.
+
+Di service aplikasi: *New* → *Volume*, lalu pasang di
+
+```
+/var/www/html/storage/app/public
+```
+
+**4. Ambil domain**
+
+*Settings* → *Networking* → *Generate Domain*. Railway memberi alamat
+`*.up.railway.app` lengkap dengan HTTPS. Isikan alamat itu ke `APP_URL`,
+lalu tambahkan juga ke daftar domain di
+<https://www.google.com/recaptcha/admin> agar formulir bisa dikirim.
+
+**5. Buat akun admin**
+
+Setelah deploy pertama berhasil, jalankan lewat Railway CLI:
+
+```bash
+railway run php artisan make:filament-user
+railway run php artisan ppid:set-role email@polines.ac.id admin
+```
+
+Akun berikutnya bisa dibuat dari panel, di menu *Akun Petugas*.
+
+**6. Periksa**
+
+```bash
+railway run php artisan ppid:cek-recaptcha
+```
+
+Lalu buka `/id` dan `/admin` di peramban, kirim satu permohonan uji, dan
+pastikan emailnya sampai.
+
+#### Yang dikerjakan otomatis setiap deploy
+
+`docker/entrypoint.sh` menjalankan migration, membuat ulang symlink
+`public/storage` (volume menimpa symlink dari image), menyimpan cache
+konfigurasi, lalu memeriksa reCAPTCHA. Log pemeriksaan itu muncul di tab
+*Deploy Logs* — tempat pertama yang dilihat kalau formulir bermasalah.
+
+#### Catatan
+
+- **Email butuh SMTP dari luar.** Railway tidak menyediakannya. Brevo punya
+  kuota gratis 300 email/hari, cukup untuk PPID. Selama `MAIL_*` kosong,
+  permohonan tetap tersimpan dan tetap terlihat di panel admin — hanya
+  emailnya yang tidak terkirim.
+- **Data lama tidak ikut pindah.** Migration hanya membuat struktur tabel.
+  Untuk memindahkan isi database lokal, ekspor dengan `mysqldump` lalu impor
+  ke MySQL Railway. Gambar berita lama disalin manual ke volume.
+- **`QUEUE_CONNECTION=sync`** membuat email terkirim saat formulir dikirim,
+  tanpa perlu service tambahan. Bila pengiriman terasa lambat, ubah ke
+  `database` dan tambahkan satu service lagi dari repo yang sama dengan
+  start command `php artisan queue:work`.
+
+### Konfigurasi web server (bila tidak memakai Railway)
+
+Bagian ini hanya diperlukan bila situs dipasang di server sendiri. Dengan
+Railway, `Dockerfile` sudah mengurus semuanya.
 
 Document root **harus** menunjuk ke folder `public/`, bukan ke akar project. Kalau tidak, seluruh
 isi `.env`, kode, dan `vendor/` bisa diunduh siapa saja lewat browser.
@@ -267,6 +389,7 @@ diperlukan.
 | `app/Http/Middleware/SecurityHeaders.php` | Header keamanan halaman publik |
 | `resources/views/errors/` | Halaman 404/419/429/500/503 bergaya situs |
 | `config/ppid.php` | Email petugas penerima pemberitahuan |
+| `Dockerfile`, `docker/` | Image dan skrip start untuk Railway |
 | `app/Policies/` | Pembagian wewenang admin dan petugas |
 | `lang/id/validation.php` | Pesan validasi berbahasa Indonesia |
 | `resources/css/partials/utilitas.css` | Kelas pengganti atribut `style="..."` |
