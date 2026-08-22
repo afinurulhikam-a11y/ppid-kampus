@@ -1,8 +1,8 @@
 #!/bin/sh
 #
 # Dijalankan setiap kontainer mulai, setelah Railway menyuntikkan environment
-# variable. Urutannya penting: siapkan penyimpanan, jalankan migration, baru
-# simpan cache konfigurasi.
+# variable. Urutannya penting: siapkan penyimpanan, tunggu database, jalankan
+# migration, baru simpan cache konfigurasi.
 #
 set -e
 
@@ -30,6 +30,63 @@ mkdir -p \
     storage/logs \
     bootstrap/cache
 chown -R www-data:www-data storage bootstrap/cache
+
+# ---------------------------------------------------------------------------
+# Database
+#
+# Alamatnya bisa datang dari DB_URL (satu variabel berisi seluruh koneksi,
+# cara yang dipakai Railway lewat ${{MySQL.MYSQL_URL}}) atau dari DB_HOST dan
+# DB_PORT terpisah. Keduanya didukung, dan yang dipakai dicetak ke log.
+#
+# Tanpa ini, referensi variabel yang keliru membuat Laravel jatuh ke 127.0.0.1
+# dan memunculkan "Connection refused" yang tidak menjelaskan apa-apa.
+# ---------------------------------------------------------------------------
+DB_ALAMAT=$(php -r '
+    $url = getenv("DB_URL");
+    if ($url) {
+        $bagian = parse_url($url);
+        echo ($bagian["host"] ?? "").":".($bagian["port"] ?? 3306);
+    } else {
+        echo (getenv("DB_HOST") ?: "").":".(getenv("DB_PORT") ?: 3306);
+    }
+')
+DB_TUJUAN_HOST=${DB_ALAMAT%%:*}
+DB_TUJUAN_PORT=${DB_ALAMAT##*:}
+
+echo "Database: ${DB_TUJUAN_HOST:-(kosong)}:${DB_TUJUAN_PORT}"
+
+if [ -z "${DB_TUJUAN_HOST}" ] || [ "${DB_TUJUAN_HOST}" = "127.0.0.1" ] || [ "${DB_TUJUAN_HOST}" = "localhost" ]; then
+    echo ""
+    echo "Alamat database menunjuk ke dalam kontainer ini sendiri, bukan ke"
+    echo "service database - artinya variabelnya belum terisi."
+    echo ""
+    echo "Cara termudah: di tab Variables service aplikasi, isi satu variabel"
+    echo "berikut dan hapus DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, serta"
+    echo "DB_PASSWORD:"
+    echo ""
+    echo "    DB_URL=\${{MySQL.MYSQL_URL}}"
+    echo ""
+    echo "Nama di dalam kurung harus sama persis dengan nama service database"
+    echo "di Railway, termasuk besar kecil hurufnya."
+    exit 1
+fi
+
+# Jaringan privat Railway baru siap beberapa saat setelah kontainer jalan,
+# sehingga percobaan pertama bisa gagal walau konfigurasinya sudah benar.
+echo "Menunggu database siap..."
+percobaan=0
+until php -r 'exit(@fsockopen($argv[1], (int) $argv[2], $e, $s, 3) ? 0 : 1);' "$DB_TUJUAN_HOST" "$DB_TUJUAN_PORT" 2>/dev/null; do
+    percobaan=$((percobaan + 1))
+    if [ "$percobaan" -ge 20 ]; then
+        echo ""
+        echo "Database tidak menjawab setelah 60 detik."
+        echo "Periksa service database di Railway sudah berjalan, dan nama"
+        echo "service pada referensi variabel sudah sesuai."
+        exit 1
+    fi
+    sleep 3
+done
+echo "Database siap."
 
 echo "Menjalankan migration..."
 php artisan migrate --force

@@ -90,11 +90,7 @@ APP_LOCALE=id
 APP_FALLBACK_LOCALE=id
 
 DB_CONNECTION=mysql
-DB_HOST=${{MySQL.MYSQLHOST}}
-DB_PORT=${{MySQL.MYSQLPORT}}
-DB_DATABASE=${{MySQL.MYSQLDATABASE}}
-DB_USERNAME=${{MySQL.MYSQLUSER}}
-DB_PASSWORD=${{MySQL.MYSQLPASSWORD}}
+DB_URL=${{MySQL.MYSQL_URL}}
 
 SESSION_DRIVER=database
 SESSION_SECURE_COOKIE=true
@@ -129,6 +125,15 @@ MAIL_PORT=587
 MAIL_USERNAME=
 MAIL_PASSWORD=
 ```
+
+`DB_URL` berisi seluruh koneksi dalam satu variabel, jadi tidak perlu mengisi
+`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` satu per
+satu. Nama di dalam kurung — `MySQL` pada contoh di atas — harus sama persis
+dengan nama service database di Railway, termasuk besar kecil hurufnya. Bila
+tidak cocok, nilainya kosong dan aplikasi mencoba menghubungi dirinya sendiri.
+
+Cara paling aman: jangan mengetik manual. Di kolom nilai, ketik `${{` dan
+Railway akan menawarkan daftar variabel dari service lain untuk dipilih.
 
 `SESSION_DRIVER=database` dipilih, bukan `file`: sesi yang disimpan sebagai
 berkas ikut hilang setiap kontainer dibuat ulang, dan admin akan terlempar
@@ -178,6 +183,18 @@ pastikan emailnya sampai.
 `public/storage` (volume menimpa symlink dari image), menyimpan cache
 konfigurasi, lalu memeriksa reCAPTCHA. Log pemeriksaan itu muncul di tab
 *Deploy Logs* — tempat pertama yang dilihat kalau formulir bermasalah.
+
+#### Kalau deploy gagal
+
+Buka tab *Deploy Logs*. Entrypoint mencetak alamat database yang benar-benar
+dipakai sebelum mencoba menyambung, jadi penyebabnya biasanya langsung terbaca.
+
+| Yang terlihat di log | Artinya |
+| --- | --- |
+| `Alamat database menunjuk ke dalam kontainer ini sendiri` | `DB_URL` kosong atau nama service pada referensinya tidak cocok |
+| `Database tidak menjawab setelah 60 detik` | Service database belum berjalan, atau kredensialnya salah |
+| `APP_KEY belum diisi` | Variabel `APP_KEY` belum ditambahkan |
+| `Healthcheck failed` tanpa pesan lain | Lihat log tepat di atasnya; kontainer berhenti sebelum Apache sempat jalan |
 
 #### Catatan
 
