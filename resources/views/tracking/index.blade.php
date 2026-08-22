@@ -7,10 +7,10 @@
 <section class="features">
     <div class="features-container">
 
-        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">Lacak Permohonan Anda</h1>
+        <h1 class="section-title u-textalign">Lacak Permohonan Anda</h1>
 
         <div class="content-section">
-            <p style="text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 800px; line-height: 1.6;">
+            <p class="u-textalign-11">
                 Masukkan nomor registrasi dan email yang Anda gunakan saat mengajukan permohonan untuk melacak status permohonan Anda.
             </p>
 
@@ -82,7 +82,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .tracking-form-container {
     max-width: 600px;
     margin: 0 auto;

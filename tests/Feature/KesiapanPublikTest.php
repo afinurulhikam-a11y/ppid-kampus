@@ -243,6 +243,78 @@ class KesiapanPublikTest extends TestCase
         $response->assertSee(__('messages.errors.500.title'), false);
     }
 
+    // ---------- Kebijakan keamanan konten ----------
+
+    public function test_tidak_ada_atribut_style_tersisa_di_view_web(): void
+    {
+        // style-src tidak lagi mengizinkan 'unsafe-inline', sehingga atribut
+        // style="..." akan diabaikan peramban tanpa pesan kesalahan apa pun.
+        // Test ini membuat kelalaian itu ketahuan sejak awal.
+        $pelanggar = [];
+
+        foreach ($this->berkasViewWeb() as $berkas) {
+            $isi = file_get_contents($berkas);
+
+            if (preg_match('/\sstyle="/', $isi)) {
+                $pelanggar[] = str_replace(base_path().DIRECTORY_SEPARATOR, '', $berkas);
+            }
+        }
+
+        $this->assertSame([], $pelanggar,
+            "Pindahkan gaya ini menjadi kelas di resources/css/partials/utilitas.css:
+".implode("
+", $pelanggar));
+    }
+
+    public function test_setiap_blok_style_dan_script_membawa_nonce(): void
+    {
+        $pelanggar = [];
+
+        foreach ($this->berkasViewWeb() as $berkas) {
+            $isi = file_get_contents($berkas);
+
+            foreach (['style', 'script'] as $tag) {
+                if (preg_match('/<'.$tag.'(?![^>]*nonce=)/', $isi)) {
+                    $pelanggar[] = basename($berkas).' <'.$tag.'>';
+                }
+            }
+        }
+
+        $this->assertSame([], $pelanggar,
+            "Tambahkan nonce=\"{{ Vite::cspNonce() }}\" pada tag berikut:
+".implode("
+", $pelanggar));
+    }
+
+    /**
+     * Template email dikecualikan: klien email membuang blok <style>, sehingga
+     * di sana inline style justru diperlukan, dan CSP situs tidak berlaku.
+     *
+     * @return list<string>
+     */
+    private function berkasViewWeb(): array
+    {
+        $berkas = [];
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator(resource_path('views'))
+        );
+
+        foreach ($iterator as $item) {
+            if (! $item->isFile() || ! str_ends_with($item->getFilename(), '.blade.php')) {
+                continue;
+            }
+
+            if (str_contains(str_replace(DIRECTORY_SEPARATOR, '/', $item->getPathname()), '/views/emails/')) {
+                continue;
+            }
+
+            $berkas[] = $item->getPathname();
+        }
+
+        return $berkas;
+    }
+
     // ---------- Pembantu ----------
 
     private function aktifkanRecaptcha(array $jawaban): void

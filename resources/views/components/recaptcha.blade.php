@@ -12,7 +12,7 @@
 
     @once
         @push('styles')
-        <style>
+        <style nonce="{{ Vite::cspNonce() }}">
         .recaptcha-gangguan {
             margin-top: 12px;
             padding: 12px 16px;

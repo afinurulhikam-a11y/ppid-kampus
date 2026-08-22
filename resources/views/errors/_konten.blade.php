@@ -12,7 +12,7 @@
 </section>
 
 @push('styles')
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .error-page {
     display: flex;
     align-items: center;

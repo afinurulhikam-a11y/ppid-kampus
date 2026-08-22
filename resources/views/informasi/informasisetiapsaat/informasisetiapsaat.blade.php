@@ -7,10 +7,10 @@
 <section class="features">
     <div class="features-container">
 
-        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">INFORMASI SETIAP SAAT</h1>
+        <h1 class="section-title u-textalign">INFORMASI SETIAP SAAT</h1>
 
         <div class="content-section">
-            <p style="text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 800px; line-height: 1.6;">
+            <p class="u-textalign-11">
                 Informasi yang wajib disediakan dan diumumkan secara berkala sesuai ketentuan peraturan perundang-undangan
             </p>
 
@@ -18,9 +18,9 @@
                 <table class="info-setiap-saat-table">
                     <thead>
                         <tr>
-                            <th style="width: 60px;">No.</th>
+                            <th class="u-width-4">No.</th>
                             <th>Nama Informasi Setiap Saat</th>
-                            <th style="width: 120px;">Link</th>
+                            <th class="u-width-5">Link</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -251,8 +251,8 @@
                 </table>
             </div>
 
-            <p style="text-align: center; font-size: 13px; color: #888; margin-top: 32px;">
-                <i class="fas fa-info-circle" style="margin-right: 6px;"></i>
+            <p class="u-textalign-5">
+                <i class="fas fa-info-circle u-marginright"></i>
                 Klik tombol "Lihat" untuk mengakses informasi lebih detail
             </p>
         </div>
@@ -260,7 +260,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .info-setiap-saat-table {
     width: 100%;
     background: white;

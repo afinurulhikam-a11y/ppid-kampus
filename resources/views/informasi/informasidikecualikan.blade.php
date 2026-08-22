@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="features" style="padding-top: 140px; padding-bottom: 80px;">
+<section class="features u-paddingtop">
     <div class="container">
         <div class="info-header">
             <h1 class="info-title">INFORMASI YANG DIKECUALIKAN</h1>
@@ -28,7 +28,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -42,7 +42,7 @@
 .info-title {
     font-size: 36px;
     font-weight: 700;
-    color: #0088CC;
+    color: #00719f;
     margin-bottom: 16px;
     text-align: left;
 }
@@ -129,14 +129,14 @@
 .info-table .empty-state {
     text-align: center;
     padding: 48px 16px;
-    color: #999;
+    color: #6f6f6f;
     font-style: italic;
 }
 
 .info-table a {
     display: inline-block;
     padding: 6px 16px;
-    background: #0088CC;
+    background: #00719f;
     color: white;
     text-decoration: none;
     border-radius: 4px;

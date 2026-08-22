@@ -38,7 +38,7 @@
     <link rel="icon" type="image/png" href="{{ asset('favicon-32.png') }}" sizes="32x32">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
-    @vite(['resources/css/layouts/app.css', 'resources/css/homepage.css', 'resources/js/homepage.js'])
+    @vite(['resources/css/layouts/app.css', 'resources/css/homepage.css', 'resources/css/partials/utilitas.css', 'resources/js/homepage.js'])
     @stack('styles')
 </head>
 <body>

@@ -25,7 +25,7 @@
             </div>
 
             <!-- Author & Date Info -->
-            <div class="news-detail-meta" style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e0e0e0;">
+            <div class="news-detail-meta u-marginbottom">
                 <span class="meta-item">
                     <i class="fas fa-user"></i>
                     {{ $news->user->name ?? 'Admin PPID' }}
@@ -93,7 +93,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 section.features {
     padding-top: 100px;
 }
@@ -120,7 +120,7 @@ section.features {
 }
 
 .breadcrumb span {
-    color: #999;
+    color: #6f6f6f;
 }
 
 .news-detail {
@@ -292,7 +292,7 @@ section.features {
 
 .related-date {
     font-size: 12px;
-    color: #999;
+    color: #6f6f6f;
     margin-bottom: 12px;
 }
 

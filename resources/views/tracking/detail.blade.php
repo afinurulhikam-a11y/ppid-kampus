@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Detail Permohonan</h1>
+        <h1 class="section-title u-textalign-9">Detail Permohonan</h1>
 
         <div class="content-section">
             
@@ -136,7 +136,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .tracking-detail-container {
     max-width: 800px;
     margin: 0 auto;

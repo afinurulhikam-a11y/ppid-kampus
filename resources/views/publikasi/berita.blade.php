@@ -6,8 +6,8 @@
 
 <section class="features">
     <div class="features-container">
-        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">Berita PPID</h1>
-        <p class="section-subtitle" style="text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 800px; line-height: 1.6;">
+        <h1 class="section-title u-textalign">Berita PPID</h1>
+        <p class="section-subtitle u-textalign-11">
             Temukan informasi terkini seputar kegiatan dan layanan PPID Politeknik Negeri Semarang
         </p>
 
@@ -70,9 +70,9 @@
                 </div>
             @else
                 <div class="empty-state">
-                    <i class="fas fa-newspaper" style="font-size: 64px; color: #ccc; margin-bottom: 16px;"></i>
-                    <h3 style="color: #666; margin-bottom: 8px;">Tidak Ada Berita</h3>
-                    <p style="color: #999;">
+                    <i class="fas fa-newspaper u-fontsize-3"></i>
+                    <h3 class="u-color-5">Tidak Ada Berita</h3>
+                    <p class="u-color-6">
                         @if(request('search'))
                             Tidak ditemukan berita dengan kata kunci "{{ request('search') }}"
                         @else
@@ -85,7 +85,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .search-container {
     max-width: 700px;
     margin: 0 auto 50px auto;
@@ -116,7 +116,7 @@
 .search-icon {
     position: absolute;
     left: 20px;
-    color: #999;
+    color: #6f6f6f;
     font-size: 16px;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .search-input::placeholder {
-    color: #999;
+    color: #6f6f6f;
 }
 
 .search-btn {
@@ -241,7 +241,7 @@
 
 .news-author {
     font-size: 13px;
-    color: #999;
+    color: #6f6f6f;
 }
 
 .news-author i {

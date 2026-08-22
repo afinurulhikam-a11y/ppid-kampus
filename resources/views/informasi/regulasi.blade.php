@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="features" style="padding-top: 140px; padding-bottom: 80px;">
+<section class="features u-paddingtop">
     <div class="container">
         <div class="page-header">
             <h1 class="page-title">REGULASI</h1>
@@ -100,7 +100,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -114,7 +114,7 @@
 .page-title {
     font-size: 36px;
     font-weight: 700;
-    color: #0088CC;
+    color: #00719f;
     margin: 0;
     text-align: center;
 }
@@ -212,7 +212,7 @@
 .btn-view {
     display: inline-block;
     padding: 8px 20px;
-    background: #0088CC;
+    background: #00719f;
     color: white;
     text-decoration: none;
     border-radius: 20px;

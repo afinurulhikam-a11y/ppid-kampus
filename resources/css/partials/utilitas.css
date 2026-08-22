@@ -1,0 +1,183 @@
+/*
+ * Kelas pengganti atribut style="..." pada markup.
+ *
+ * Dibuat agar Content-Security-Policy tidak perlu lagi mengizinkan
+ * 'unsafe-inline' pada style-src. Konsekuensinya: JANGAN menambahkan atribut
+ * style="..." baru di view - peramban akan mengabaikannya tanpa pesan apa pun.
+ * Tambahkan kelas di sini, lalu pakai kelasnya.
+ *
+ * Template email di resources/views/emails/ sengaja dikecualikan: klien email
+ * membuang blok <style>, sehingga di sana inline style justru diperlukan.
+ *
+ * Selektor sengaja ditulis tiga kali (.u-x.u-x.u-x). Atribut style="..." dulu
+ * selalu mengalahkan aturan komponen; kelas biasa tidak, sehingga aturan
+ * seperti ".info-table th" akan menang dan tata letak berubah. Melipat
+ * selektor menaikkan spesifisitas tanpa memakai !important - penting, karena
+ * !important juga akan mengalahkan style inline yang dipasang JavaScript saat
+ * menyembunyikan dan memunculkan elemen.
+ */
+
+/* home.blade.php */
+.u-color.u-color.u-color { color: white; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5); }
+
+/* home.blade.php */
+.u-fontsize.u-fontsize.u-fontsize { font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 400; color: #FFD700; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4); }
+
+/* home.blade.php */
+.u-color-2.u-color-2.u-color-2 { color: white; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); }
+
+/* home.blade.php */
+.u-margintop.u-margintop.u-margintop { margin-top: 1rem; color: rgba(255, 255, 255, 0.9); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); }
+
+/* home.blade.php */
+.u-margintop-2.u-margintop-2.u-margintop-2 { margin-top: 1rem; font-weight: 500; color: rgba(255, 255, 255, 0.9); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); }
+
+/* home.blade.php */
+.u-gridcolumn.u-gridcolumn.u-gridcolumn { grid-column: 1 / -1; text-align: center; padding: 3rem; color: #666; }
+
+/* home.blade.php */
+.u-fontsize-2.u-fontsize-2.u-fontsize-2 { font-size: 3rem; margin-bottom: 1rem; opacity: 0.3; }
+
+/* keberataninformasi.blade.php, permintaaninformasi.blade.php */
+.u-margin.u-margin.u-margin { margin: 8px 0 0 0; padding-left: 20px; }
+
+/* keberataninformasi.blade.php */
+.u-background.u-background.u-background { background: #e3f2fd; border-left: 4px solid #2196F3; padding: 16px; margin-bottom: 24px; border-radius: 8px; }
+
+/* keberataninformasi.blade.php */
+.u-color-3.u-color-3.u-color-3 { color: #1565c0; margin: 0 0 8px 0; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+
+/* keberataninformasi.blade.php */
+.u-margin-2.u-margin-2.u-margin-2 { margin: 0; font-size: 13px; color: #555; line-height: 1.8; }
+
+/* keberataninformasi.blade.php */
+.u-color-4.u-color-4.u-color-4 { color: #4CAF50; }
+
+/* keberataninformasi.blade.php */
+.u-display.u-display.u-display { display: block; margin-top: 6px; color: #666; font-size: 12px; }
+
+/* keberataninformasi.blade.php */
+.u-display-2.u-display-2.u-display-2 { display: none; margin-top: 6px; color: #4CAF50; font-size: 12px; }
+
+/* keberataninformasi.blade.php */
+.u-display-3.u-display-3.u-display-3 { display: none; margin-top: 6px; color: #f44336; font-size: 12px; }
+
+/* keberataninformasi.blade.php */
+.u-display-4.u-display-4.u-display-4 { display: block; margin-top: 6px; color: #666; }
+
+/* keberataninformasi.blade.php */
+.u-fontweight.u-fontweight.u-fontweight { font-weight: normal; font-size: 12px; }
+
+/* keberataninformasi.blade.php */
+.u-background-2.u-background-2.u-background-2 { background: #f5f5f5; }
+
+/* daftarinformasipublik.blade.php, direktori.blade.php, informasidikecualikan.blade.php, maklumat.blade.php, prosedurkeberatan.blade.php, regulasi.blade.php, standarpelayanan.blade.php, surveykepuasan.blade.php */
+.u-paddingtop.u-paddingtop.u-paddingtop { padding-top: 140px; padding-bottom: 80px; }
+
+/* daftarinformasipublik.blade.php, maklumat.blade.php, prosedurkeberatan.blade.php, standarpelayanan.blade.php */
+.u-border.u-border.u-border { border: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
+
+/* berita.blade.php, index.blade.php, informasisertamerta.blade.php, informasisetiapsaat.blade.php */
+.u-textalign.u-textalign.u-textalign { text-align:center; color:#03428B; margin-bottom: 16px; }
+
+/* informasisertamerta.blade.php */
+.u-textalign-2.u-textalign-2.u-textalign-2 { text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 700px; line-height: 1.6; }
+
+/* informasisertamerta.blade.php */
+.u-maxwidth.u-maxwidth.u-maxwidth { max-width: 800px; margin: 0 auto; }
+
+/* informasisertamerta.blade.php */
+.u-boxshadow.u-boxshadow.u-boxshadow { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+/* informasisertamerta.blade.php */
+.u-background-3.u-background-3.u-background-3 { background: linear-gradient(135deg, #03428B 0%, #0066cc 100%); color: white; padding: 18px; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
+
+/* informasisertamerta.blade.php */
+.u-background-4.u-background-4.u-background-4 { background: linear-gradient(135deg, #03428B 0%, #0066cc 100%); color: white; padding: 18px; width: 140px; text-align: center; font-size: 15px; font-weight: 600; }
+
+/* informasisertamerta.blade.php */
+.u-transition.u-transition.u-transition { transition: all 0.2s ease; }
+
+/* informasisertamerta.blade.php */
+.u-textalign-3.u-textalign-3.u-textalign-3 { text-align: center; font-weight: 600; font-size: 16px; padding: 24px; color: #333; }
+
+/* informasisertamerta.blade.php */
+.u-textalign-4.u-textalign-4.u-textalign-4 { text-align: center; padding: 24px; }
+
+/* informasisertamerta.blade.php */
+.u-padding.u-padding.u-padding { padding: 8px 24px; font-size: 14px; }
+
+/* informasisertamerta.blade.php, informasisetiapsaat.blade.php */
+.u-textalign-5.u-textalign-5.u-textalign-5 { text-align: center; font-size: 13px; color: #888; margin-top: 32px; }
+
+/* informasisertamerta.blade.php, informasisetiapsaat.blade.php */
+.u-marginright.u-marginright.u-marginright { margin-right: 6px; }
+
+/* informasiberkala.blade.php */
+.u-textalign-6.u-textalign-6.u-textalign-6 { text-align:center; }
+
+/* informasiberkala.blade.php, lhkpn.blade.php */
+.u-width.u-width.u-width { width: 70px; }
+
+/* informasiberkala.blade.php */
+.u-width-2.u-width-2.u-width-2 { width: 110px; }
+
+/* lhkpn.blade.php */
+.u-textalign-7.u-textalign-7.u-textalign-7 { text-align:center; color:#0099cc; }
+
+/* lhkpn.blade.php */
+.u-textalign-8.u-textalign-8.u-textalign-8 { text-align:center; font-size: 16px; font-weight: 600; margin: 16px 0 32px 0; }
+
+/* lhkpn.blade.php */
+.u-width-3.u-width-3.u-width-3 { width: 130px; }
+
+/* datastatistik.blade.php, detail.blade.php, jadwalpelayanan.blade.php, layananinformasipublik.blade.php, pedoman.blade.php */
+.u-textalign-9.u-textalign-9.u-textalign-9 { text-align:center; color:#03428B; margin-bottom: 40px; }
+
+/* datastatistik.blade.php, jadwalpelayanan.blade.php, layananinformasipublik.blade.php, pedoman.blade.php */
+.u-textalign-10.u-textalign-10.u-textalign-10 { text-align: center; margin-top: 40px; }
+
+/* berita.blade.php, index.blade.php, informasisetiapsaat.blade.php */
+.u-textalign-11.u-textalign-11.u-textalign-11 { text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 800px; line-height: 1.6; }
+
+/* informasisetiapsaat.blade.php */
+.u-width-4.u-width-4.u-width-4 { width: 60px; }
+
+/* informasisetiapsaat.blade.php */
+.u-width-5.u-width-5.u-width-5 { width: 120px; }
+
+/* pedoman.blade.php */
+.u-maxwidth-2.u-maxwidth-2.u-maxwidth-2 { max-width: 900px; margin: 0 auto; }
+
+/* pedoman.blade.php */
+.u-width-6.u-width-6.u-width-6 { width: 80px; }
+
+/* pedoman.blade.php */
+.u-width-7.u-width-7.u-width-7 { width: 150px; }
+
+/* footer.blade.php */
+.u-border-2.u-border-2.u-border-2 { border:0; border-radius: 8px; }
+
+/* header.blade.php */
+.u-background-5.u-background-5.u-background-5 { background: none; border: none; cursor: pointer; padding: 0; }
+
+/* visimisi.blade.php */
+.u-margintop-3.u-margintop-3.u-margintop-3 { margin-top: 20px; }
+
+/* visimisi.blade.php */
+.u-margintop-4.u-margintop-4.u-margintop-4 { margin-top: 20px; font-style: italic; }
+
+/* berita-detail.blade.php */
+.u-marginbottom.u-marginbottom.u-marginbottom { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e0e0e0; }
+
+/* berita.blade.php */
+.u-fontsize-3.u-fontsize-3.u-fontsize-3 { font-size: 64px; color: #ccc; margin-bottom: 16px; }
+
+/* berita.blade.php */
+.u-color-5.u-color-5.u-color-5 { color: #666; margin-bottom: 8px; }
+
+/* berita.blade.php */
+.u-color-6.u-color-6.u-color-6 { color: #6f6f6f; }
+
+/* surveykepuasan.blade.php */
+.u-display-5.u-display-5.u-display-5 { display: none; }

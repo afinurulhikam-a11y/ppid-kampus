@@ -7,18 +7,18 @@
 <section class="features">
     <div class="features-container">
 
-        <h1 class="section-title" style="text-align:center; color:#0099cc;">{{ __('messages.lhkpn.title') }}</h1>
+        <h1 class="section-title u-textalign-7">{{ __('messages.lhkpn.title') }}</h1>
 
         <div class="content-section">
-            <h4 style="text-align:center; font-size: 16px; font-weight: 600; margin: 16px 0 32px 0;">{{ __('messages.lhkpn.subtitle') }}</h4>
+            <h4 class="u-textalign-8">{{ __('messages.lhkpn.subtitle') }}</h4>
 
             <div class="table-responsive">
                 <table class="info-table">
                     <thead>
                         <tr>
-                            <th style="width: 70px;">{{ __('messages.lhkpn.no') }}</th>
+                            <th class="u-width">{{ __('messages.lhkpn.no') }}</th>
                             <th>{{ __('messages.lhkpn.name') }}</th>
-                            <th style="width: 130px;">{{ __('messages.lhkpn.document') }}</th>
+                            <th class="u-width-3">{{ __('messages.lhkpn.document') }}</th>
                         </tr>
                     </thead>
                     <tbody>

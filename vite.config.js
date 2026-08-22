@@ -8,6 +8,9 @@ export default defineConfig({
             input: [
                 'resources/css/layouts/app.css',
                 'resources/css/homepage.css',
+                // Dimuat terakhir: kelas utilitas menggantikan atribut style="...",
+                // jadi urutannya harus mengalahkan aturan komponen.
+                'resources/css/partials/utilitas.css',
                 'resources/js/app.js',
                 'resources/js/homepage.js',
             ],

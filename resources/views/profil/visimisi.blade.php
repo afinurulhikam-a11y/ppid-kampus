@@ -42,9 +42,9 @@
             <div class="content-box">
                 <p>PPID Politeknik Negeri Semarang memiliki tugas untuk menyimpan dan mengelola informasi publik yang berkaitan dengan penyelenggaraan Politeknik Negeri Semarang sebagai Badan Publik.</p>
                 
-                <p style="margin-top: 20px;">Dalam melaksanakan tugasnya, PPID Polines menggunakan maklumat pelayanan sebagai berikut:</p>
+                <p class="u-margintop-3">Dalam melaksanakan tugasnya, PPID Polines menggunakan maklumat pelayanan sebagai berikut:</p>
                 
-                <p style="margin-top: 20px; font-style: italic;">menyelenggarakan layanan informasi publik kepada masyarakat terkait Politeknik Negeri Semarang sesuai amanat Undang-Undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik.</p>
+                <p class="u-margintop-4">menyelenggarakan layanan informasi publik kepada masyarakat terkait Politeknik Negeri Semarang sesuai amanat Undang-Undang No. 14 tahun 2008 tentang Keterbukaan Informasi Publik.</p>
             </div>
         </div>
 

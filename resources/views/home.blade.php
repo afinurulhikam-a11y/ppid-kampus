@@ -7,11 +7,11 @@
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
-        <h1 style="color: white; text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);">Pejabat Pengelola Informasi dan Dokumentasi</h1>
-        <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; font-weight: 400; color: #FFD700; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);">Politeknik Negeri Semarang</h2>
-        <p style="color: white; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);">Selamat datang di Portal PPID Politeknik Negeri Semarang. Kami merupakan unit pelayanan publik yang bertanggung jawab dalam pengelolaan dan pelayanan informasi di lingkungan Politeknik Negeri Semarang. Portal ini hadir sebagai wujud komitmen kami dalam melaksanakan keterbukaan informasi publik sesuai dengan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.</p>
-        <p style="margin-top: 1rem; color: rgba(255, 255, 255, 0.9); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);">Melalui portal ini, Anda dapat mengakses berbagai informasi publik yang meliputi informasi berkala, informasi serta merta, dan informasi setiap saat. Kami juga menyediakan layanan permohonan informasi dan penyelesaian keberatan informasi secara transparan dan akuntabel. Segala informasi yang tersedia telah dikategorikan dan dikelola secara profesional untuk memudahkan masyarakat dalam memperoleh informasi yang dibutuhkan.</p>
-        <p style="margin-top: 1rem; font-weight: 500; color: rgba(255, 255, 255, 0.9); text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);">Mari bersama-sama mewujudkan tata kelola pemerintahan yang baik (good governance) melalui keterbukaan informasi publik.</p>
+        <h1 class="u-color">Pejabat Pengelola Informasi dan Dokumentasi</h1>
+        <h2 class="u-fontsize">Politeknik Negeri Semarang</h2>
+        <p class="u-color-2">Selamat datang di Portal PPID Politeknik Negeri Semarang. Kami merupakan unit pelayanan publik yang bertanggung jawab dalam pengelolaan dan pelayanan informasi di lingkungan Politeknik Negeri Semarang. Portal ini hadir sebagai wujud komitmen kami dalam melaksanakan keterbukaan informasi publik sesuai dengan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.</p>
+        <p class="u-margintop">Melalui portal ini, Anda dapat mengakses berbagai informasi publik yang meliputi informasi berkala, informasi serta merta, dan informasi setiap saat. Kami juga menyediakan layanan permohonan informasi dan penyelesaian keberatan informasi secara transparan dan akuntabel. Segala informasi yang tersedia telah dikategorikan dan dikelola secara profesional untuk memudahkan masyarakat dalam memperoleh informasi yang dibutuhkan.</p>
+        <p class="u-margintop-2">Mari bersama-sama mewujudkan tata kelola pemerintahan yang baik (good governance) melalui keterbukaan informasi publik.</p>
     </div>
 </section>
 
@@ -96,8 +96,8 @@
                     </div>
                 </article>
                 @empty
-                <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #666;">
-                    <i class="fas fa-newspaper" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                <div class="u-gridcolumn">
+                    <i class="fas fa-newspaper u-fontsize-2"></i>
                     <p>Belum ada berita yang dipublikasikan.</p>
                 </div>
                 @endforelse

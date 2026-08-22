@@ -70,6 +70,30 @@ class PeranPenggunaTest extends TestCase
         $this->assertTrue($admin->can('delete', $berita));
     }
 
+    public function test_hanya_admin_yang_boleh_mengelola_akun(): void
+    {
+        $admin = $this->buatPengguna(User::PERAN_ADMIN);
+        $petugas = $this->buatPengguna(User::PERAN_PETUGAS);
+
+        $this->assertTrue($admin->can('viewAny', User::class));
+        $this->assertTrue($admin->can('create', User::class));
+        $this->assertTrue($admin->can('update', $petugas));
+
+        $this->assertFalse($petugas->can('viewAny', User::class));
+        $this->assertFalse($petugas->can('create', User::class));
+        $this->assertFalse($petugas->can('update', $admin), 'Petugas tidak boleh menaikkan perannya sendiri');
+    }
+
+    public function test_admin_tidak_bisa_menghapus_akunnya_sendiri(): void
+    {
+        $admin = $this->buatPengguna(User::PERAN_ADMIN);
+        $lain = $this->buatPengguna(User::PERAN_PETUGAS);
+
+        // Menghapus akun sendiri akan mengunci diri sendiri di luar panel.
+        $this->assertFalse($admin->can('delete', $admin));
+        $this->assertTrue($admin->can('delete', $lain));
+    }
+
     private function buatPengguna(string $peran): User
     {
         return User::create([

@@ -147,6 +147,9 @@ Buat akun pertama dengan `php artisan make:filament-user`, lalu naikkan ke admin
 php artisan ppid:set-role email@polines.ac.id admin
 ```
 
+Setelah ada satu admin, akun berikutnya dikelola dari panel: **Akun Petugas** di
+menu samping. Halaman itu hanya terlihat oleh admin.
+
 Akun baru selalu berperan **petugas**. Perbedaannya:
 
 | | Admin | Petugas |
@@ -235,6 +238,19 @@ ke `storage/logs/laravel.log`).
 permohonan tetap tersimpan dan tetap terlihat di panel admin. Kegagalan pengiriman email tidak pernah
 membatalkan permohonan; penyebabnya dicatat di `storage/logs/laravel.log`.
 
+### Menulis gaya tampilan
+
+Content-Security-Policy situs ini tidak mengizinkan `unsafe-inline`, sehingga
+atribut `style="..."` pada view **akan diabaikan peramban tanpa pesan apa pun**.
+Tambahkan kelas di [resources/css/partials/utilitas.css](resources/css/partials/utilitas.css)
+lalu pakai kelasnya. Setiap blok `<style>` dan `<script>` juga wajib membawa
+`nonce="{{ Vite::cspNonce() }}"`.
+
+Dua hal ini dijaga otomatis oleh test, jadi kelalaiannya ketahuan sebelum
+sampai ke server. Template email di `resources/views/emails/` dikecualikan:
+klien email membuang blok `<style>`, sehingga di sana inline style justru
+diperlukan.
+
 ## Struktur singkat
 
 | Lokasi | Isi |
@@ -253,3 +269,5 @@ membatalkan permohonan; penyebabnya dicatat di `storage/logs/laravel.log`.
 | `config/ppid.php` | Email petugas penerima pemberitahuan |
 | `app/Policies/` | Pembagian wewenang admin dan petugas |
 | `lang/id/validation.php` | Pesan validasi berbahasa Indonesia |
+| `resources/css/partials/utilitas.css` | Kelas pengganti atribut `style="..."` |
+| `app/Filament/Resources/Users/` | Pengelolaan akun petugas |

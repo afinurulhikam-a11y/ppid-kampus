@@ -69,10 +69,12 @@ class SecurityHeaders
             // belum mengenal 'strict-dynamic'.
             "script-src 'nonce-{$nonce}' 'strict-dynamic' 'self' {$recaptcha} https:",
 
-            // 'unsafe-inline' masih diperlukan di sini karena tata letak situs
-            // banyak memakai atribut style="..." langsung di markup, dan nonce
-            // tidak berlaku untuk atribut - hanya untuk elemen <style>.
-            "style-src 'self' 'unsafe-inline'",
+            // Seluruh atribut style="..." sudah dipindah menjadi kelas di
+            // resources/css/partials/utilitas.css, dan setiap blok <style>
+            // membawa nonce - sehingga 'unsafe-inline' tidak diperlukan lagi.
+            // Konsekuensinya, atribut style="..." baru akan diabaikan peramban
+            // tanpa pesan kesalahan.
+            "style-src 'nonce-{$nonce}' 'self'",
 
             "img-src 'self' data:",
             "font-src 'self' data:",

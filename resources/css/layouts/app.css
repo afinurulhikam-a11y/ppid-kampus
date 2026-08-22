@@ -27,3 +27,29 @@
 #konten-utama:focus {
     outline: none;
 }
+
+
+/*
+ * Penanda fokus keyboard.
+ *
+ * Beberapa komponen mematikan outline pada :focus untuk alasan tampilan, dan
+ * spesifisitasnya lebih tinggi daripada aturan global biasa. Karena itu aturan
+ * ini memakai !important secara sadar: pengguna keyboard harus selalu tahu
+ * elemen mana yang sedang aktif, dan aturan tampilan tidak boleh diam-diam
+ * menghilangkannya.
+ *
+ * :focus-visible dipakai agar penanda hanya muncul saat navigasi keyboard,
+ * bukan setiap kali elemen diklik dengan tetikus.
+ */
+:focus-visible {
+    outline: 3px solid #F8C300 !important;
+    outline-offset: 2px !important;
+    border-radius: 2px;
+}
+
+/* Di atas latar biru tua, kuning kurang terpisah - pakai putih. */
+.footer :focus-visible,
+.site-header :focus-visible,
+header :focus-visible {
+    outline-color: #ffffff !important;
+}

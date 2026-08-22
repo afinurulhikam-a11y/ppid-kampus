@@ -7,16 +7,16 @@
 <section class="features">
     <div class="features-container">
 
-        <h1 class="section-title" style="text-align:center;">{{ strtoupper(__('messages.info_berkala.title')) }}</h1>
+        <h1 class="section-title u-textalign-6">{{ strtoupper(__('messages.info_berkala.title')) }}</h1>
 
         <div class="content-section">
             <div class="table-responsive">
                 <table class="info-table">
                     <thead>
                         <tr>
-                            <th style="width: 70px;">{{ __('messages.info_berkala.no') }}</th>
+                            <th class="u-width">{{ __('messages.info_berkala.no') }}</th>
                             <th>{{ __('messages.info_berkala.information_type') }}</th>
-                            <th style="width: 110px;">{{ __('messages.info_berkala.link') }}</th>
+                            <th class="u-width-2">{{ __('messages.info_berkala.link') }}</th>
                         </tr>
                     </thead>
                     <tbody>

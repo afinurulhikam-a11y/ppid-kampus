@@ -78,12 +78,11 @@
             <div class="footer-section footer-map">
                 <h2>Lokasi Polines</h2>
                 <div class="map-container">
-                    <iframe 
+                    <iframe class="u-border-2" 
                         title="Peta lokasi Politeknik Negeri Semarang"
                         src="https://www.google.com/maps?q=Politeknik+Negeri+Semarang,+Jl.+Prof.+Sudarto,+Tembalang,+Semarang&output=embed&z=16" 
                         width="100%" 
                         height="180" 
-                        style="border:0; border-radius: 8px;" 
                         allowfullscreen="" 
                         loading="lazy" 
                         referrerpolicy="no-referrer-when-downgrade">

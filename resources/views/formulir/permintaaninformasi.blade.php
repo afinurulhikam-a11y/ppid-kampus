@@ -24,7 +24,7 @@
         @if($errors->any())
         <div class="alert alert-error">
             <i class="fas fa-exclamation-circle"></i>
-            <ul style="margin: 8px 0 0 0; padding-left: 20px;">
+            <ul class="u-margin">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .info-request-form {
     max-width: 900px;
     margin: 0 auto;

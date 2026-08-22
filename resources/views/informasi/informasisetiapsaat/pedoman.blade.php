@@ -7,16 +7,16 @@
 <section class="features">
     <div class="features-container">
 
-        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Pedoman pengelolaan Organisasi, Administrasi, Personil dan Keuangan</h1>
+        <h1 class="section-title u-textalign-9">Pedoman pengelolaan Organisasi, Administrasi, Personil dan Keuangan</h1>
 
         <div class="content-section">
-            <div class="table-responsive" style="max-width: 900px; margin: 0 auto;">
+            <div class="table-responsive u-maxwidth-2">
                 <table class="pedoman-table">
                     <thead>
                         <tr>
-                            <th style="width: 80px;">No</th>
+                            <th class="u-width-6">No</th>
                             <th>Judul</th>
-                            <th style="width: 150px;">Dokumen</th>
+                            <th class="u-width-7">Dokumen</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -52,7 +52,7 @@
                 </table>
             </div>
 
-            <div style="text-align: center; margin-top: 40px;">
+            <div class="u-textalign-10">
                 <a href="{{ url(app()->getLocale() . '/informasi/informasisetiapsaat') }}" class="btn-back">
                     <i class="fas fa-arrow-left"></i> Kembali ke Informasi Setiap Saat
                 </a>
@@ -62,7 +62,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .pedoman-table {
     width: 100%;
     background: white;

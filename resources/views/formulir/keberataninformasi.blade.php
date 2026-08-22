@@ -24,7 +24,7 @@
         @if($errors->any())
         <div class="alert alert-error">
             <i class="fas fa-exclamation-circle"></i>
-            <ul style="margin: 8px 0 0 0; padding-left: 20px;">
+            <ul class="u-margin">
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach
@@ -39,14 +39,14 @@
                 <div class="form-section">
                     <h2 class="form-section-title">A. INFORMASI PENGAJUAN KEBERATAN</h2>
                     
-                    <div class="info-box-helper" style="background: #e3f2fd; border-left: 4px solid #2196F3; padding: 16px; margin-bottom: 24px; border-radius: 8px;">
-                        <h3 style="color: #1976D2; margin: 0 0 8px 0; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                    <div class="info-box-helper u-background">
+                        <h3 class="u-color-3">
                             <i class="fas fa-info-circle"></i> Cara Mengisi Form Keberatan
                         </h3>
-                        <p style="margin: 0; font-size: 13px; color: #555; line-height: 1.8;">
+                        <p class="u-margin-2">
                             <strong>Nomor Pendaftaran Permohonan Informasi:</strong> Isi dengan nomor permintaan informasi yang <strong>sebelumnya pernah ditolak/tidak dipenuhi</strong> (format: REQ-202601-000001). Cek email konfirmasi permintaan Anda sebelumnya.
                             <br><br>
-                            <i class="fas fa-check-circle" style="color: #4CAF50;"></i> Nomor registrasi keberatan akan otomatis dibuat sistem setelah Anda submit (format: OBJ-202601-000001).
+                            <i class="fas fa-check-circle u-color-4"></i> Nomor registrasi keberatan akan otomatis dibuat sistem setelah Anda submit (format: OBJ-202601-000001).
                         </p>
                     </div>
 
@@ -55,13 +55,13 @@
                             Nomor Pendaftaran Permohonan Informasi <span class="required">*</span>
                         </label>
                         <input type="text" id="nomor_pendaftaran" name="nomor_pendaftaran" class="form-input" required placeholder="Contoh: REQ-202601-000001">
-                        <small class="form-hint" style="display: block; margin-top: 6px; color: #666; font-size: 12px;" id="nomor-hint">
+                        <small class="form-hint u-display" id="nomor-hint">
                             <i class="fas fa-arrow-right"></i> Masukkan nomor permintaan informasi yang sebelumnya pernah Anda ajukan (cek email konfirmasi)
                         </small>
-                        <small class="form-hint" style="display: none; margin-top: 6px; color: #4CAF50; font-size: 12px;" id="nomor-success">
+                        <small class="form-hint u-display-2" id="nomor-success">
                             <i class="fas fa-check-circle"></i> <span id="permintaan-info"></span>
                         </small>
-                        <small class="form-hint" style="display: none; margin-top: 6px; color: #f44336; font-size: 12px;" id="nomor-error">
+                        <small class="form-hint u-display-3" id="nomor-error">
                             <i class="fas fa-exclamation-circle"></i> Nomor registrasi tidak ditemukan
                         </small>
                     </div>
@@ -98,10 +98,10 @@
                     <div class="form-group">
                         <label for="email" class="form-label">Email <span class="required">*</span></label>
                         <input type="email" id="email" name="email" class="form-input" required placeholder="Contoh: nama@email.com">
-                        <small style="display: block; margin-top: 6px; color: #666;">Email ini dipakai untuk melacak status keberatan Anda di halaman Lacak Permohonan.</small>
+                        <small class="u-display-4">Email ini dipakai untuk melacak status keberatan Anda di halaman Lacak Permohonan.</small>
                     </div>
 
-                    <h3 class="form-subsection-title">Identitas Kuasa Pemohon <span style="font-weight: normal; font-size: 12px;">(opsional)</span></h3>
+                    <h3 class="form-subsection-title">Identitas Kuasa Pemohon <span class="u-fontweight">(opsional)</span></h3>
                     
                     <div class="form-group">
                         <label for="nama_kuasa" class="form-label">Nama Kuasa</label>
@@ -164,8 +164,8 @@
                         <label for="tanggal_tanggapan" class="form-label">
                             Tanggal Tanggapan <span class="required">*</span>
                         </label>
-                        <input type="datetime-local" id="tanggal_tanggapan" name="tanggal_tanggapan" class="form-input" required readonly style="background: #f5f5f5;">
-                        <small class="form-hint" style="display: block; margin-top: 6px; color: #666; font-size: 12px;">
+                        <input type="datetime-local" id="tanggal_tanggapan" name="tanggal_tanggapan" class="form-input u-background-2" required readonly>
+                        <small class="form-hint u-display">
                             <i class="fas fa-lightbulb"></i> Tanggal ini akan otomatis terisi dari tanggal balasan permintaan informasi Anda
                         </small>
                     </div>
@@ -187,7 +187,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .info-request-form {
     max-width: 900px;
     margin: 0 auto;

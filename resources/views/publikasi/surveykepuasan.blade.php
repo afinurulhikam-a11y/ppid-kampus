@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="features" style="padding-top: 140px; padding-bottom: 80px;">
+<section class="features u-paddingtop">
     <div class="container">
         <div class="page-header">
             <h1 class="page-title">Survey Kepuasan Pelayanan Informasi Publik</h1>
@@ -237,14 +237,14 @@
                 </div>
             </form>
 
-            <div class="survey-errors" id="surveyErrors" role="alert" style="display: none;">
+            <div class="survey-errors u-display-5" id="surveyErrors" role="alert">
                 <p class="survey-errors-title">
                     <i class="fas fa-exclamation-circle"></i> Periksa kembali isian berikut:
                 </p>
                 <ul id="surveyErrorList"></ul>
             </div>
 
-            <div class="success-message" id="successMessage" style="display: none;">
+            <div class="success-message u-display-5" id="successMessage">
                 <div class="success-content">
                     <i class="fas fa-check-circle"></i>
                     <h3>Terima Kasih!</h3>
@@ -255,7 +255,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .container {
     max-width: 900px;
     margin: 0 auto;
@@ -270,7 +270,7 @@
 .page-title {
     font-size: 36px;
     font-weight: 700;
-    color: #0088CC;
+    color: #00719f;
     margin: 0 0 16px 0;
 }
 
@@ -327,7 +327,7 @@
 }
 
 .required {
-    color: #e74c3c;
+    color: #c0392b;
 }
 
 .form-input {
@@ -342,7 +342,7 @@
 
 .form-input:focus {
     outline: none;
-    border-color: #0088CC;
+    border-color: #00719f;
 }
 
 .form-textarea {
@@ -358,7 +358,7 @@
 
 .form-textarea:focus {
     outline: none;
-    border-color: #0088CC;
+    border-color: #00719f;
 }
 
 .question-group {
@@ -392,7 +392,7 @@
 }
 
 .rating-option:hover {
-    border-color: #0088CC;
+    border-color: #00719f;
     background: #f0f7ff;
 }
 
@@ -402,12 +402,12 @@
 }
 
 .rating-option input[type="radio"]:checked ~ .rating-text {
-    color: #0088CC;
+    color: #00719f;
     font-weight: 700;
 }
 
 .rating-option:has(input[type="radio"]:checked) {
-    border-color: #0088CC;
+    border-color: #00719f;
     background: #f0f7ff;
 }
 
@@ -424,7 +424,7 @@
 
 .btn-submit {
     padding: 14px 48px;
-    background: linear-gradient(135deg, #0088CC 0%, #006699 100%);
+    background: linear-gradient(135deg, #00719f 0%, #006699 100%);
     color: white;
     border: none;
     border-radius: 8px;

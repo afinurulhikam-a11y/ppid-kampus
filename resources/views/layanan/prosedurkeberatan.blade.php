@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<section class="features" style="padding-top: 140px; padding-bottom: 80px;">
+<section class="features u-paddingtop">
     <div class="container">
         <div class="page-header">
             <h1 class="page-title">PROSEDUR PENGAJUAN KEBERATAN INFORMASI PUBLIK</h1>
@@ -10,11 +10,10 @@
         </div>
 
         <div class="pdf-viewer-container">
-            <iframe title="Prosedur Pengajuan Keberatan (PDF)" 
+            <iframe class="u-border" title="Prosedur Pengajuan Keberatan (PDF)" 
                 src="{{ asset('assets/documents/WEBALU~1_0.pdf') }}" 
                 width="100%" 
                 height="800px"
-                style="border: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);"
                 type="application/pdf">
             </iframe>
             <div class="pdf-fallback">
@@ -31,7 +30,7 @@
     </div>
 </section>
 
-<style>
+<style nonce="{{ Vite::cspNonce() }}">
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -46,7 +45,7 @@
 .page-title {
     font-size: 36px;
     font-weight: 700;
-    color: #0088CC;
+    color: #00719f;
     margin: 0 0 16px 0;
 }
 
@@ -92,7 +91,7 @@
 .btn-download {
     display: inline-block;
     padding: 12px 32px;
-    background: #0088CC;
+    background: #00719f;
     color: white;
     text-decoration: none;
     border-radius: 6px;
@@ -111,7 +110,7 @@
 
 .info-note {
     background: #f0f7ff;
-    border-left: 4px solid #0088CC;
+    border-left: 4px solid #00719f;
     padding: 16px 20px;
     border-radius: 4px;
 }
@@ -123,7 +122,7 @@
 }
 
 .info-note strong {
-    color: #0088CC;
+    color: #00719f;
 }
 
 @media (max-width: 768px) {
