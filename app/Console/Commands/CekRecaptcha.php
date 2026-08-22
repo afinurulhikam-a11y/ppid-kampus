@@ -43,7 +43,6 @@ class CekRecaptcha extends Command
         $this->line('Memeriksa ke server Google...');
 
         $siteKeySah = $this->diterimaGoogle($siteKey);
-        $secretSah = $this->diterimaGoogle($secret);
 
         if ($siteKeySah === null) {
             $this->error('Tidak bisa menghubungi Google: '.$this->kesalahanTerakhir);
@@ -52,26 +51,18 @@ class CekRecaptcha extends Command
             return self::FAILURE;
         }
 
-        // Site key dipakai di halaman dan diterima api.js; secret key tidak.
-        // Kalau justru secret yang diterima, isian keduanya tertukar.
-        if (! $siteKeySah && $secretSah) {
-            $this->error('RECAPTCHA_SITE_KEY dan RECAPTCHA_SECRET tertukar isinya.');
-            $this->line('Tukar kedua nilainya di .env, lalu jalankan: php artisan config:clear');
-
-            return self::FAILURE;
-        }
-
         if (! $siteKeySah) {
-            $this->error('RECAPTCHA_SITE_KEY ditolak Google.');
-            $this->line('Salin ulang site key dari https://www.google.com/recaptcha/admin');
-            $this->line('Pastikan kuncinya bertipe reCAPTCHA v3, bukan v2.');
-
-            return self::FAILURE;
-        }
-
-        if ($secretSah) {
-            $this->warn('RECAPTCHA_SECRET tampak berisi site key, bukan secret key.');
-            $this->line('Periksa kembali di https://www.google.com/recaptcha/admin');
+            $this->error('Google menolak RECAPTCHA_SITE_KEY pada endpoint reCAPTCHA v3.');
+            $this->newLine();
+            $this->line('Penyebab yang paling sering, berurutan dari yang paling mungkin:');
+            $this->line('  1. Kuncinya bertipe v2, bukan v3. Buka');
+            $this->line('     https://www.google.com/recaptcha/admin lalu lihat baris');
+            $this->line('     "reCAPTCHA type" pada pengaturan situs. Kode di sini hanya');
+            $this->line('     bekerja dengan v3.');
+            $this->line('  2. Site key salah salin, atau situsnya sudah dihapus.');
+            $this->newLine();
+            $this->line('Perintah ini tidak bisa memastikan yang mana - periksa langsung di');
+            $this->line('konsol reCAPTCHA.');
 
             return self::FAILURE;
         }
@@ -88,9 +79,15 @@ class CekRecaptcha extends Command
     }
 
     /**
-     * api.js hanya menerima site key. Mengembalikan null bila Google tidak bisa
-     * dihubungi, sehingga masalah jaringan tidak salah dilaporkan sebagai kunci
-     * yang keliru.
+     * Menguji apakah endpoint reCAPTCHA v3 menerima kunci ini.
+     *
+     * Catatan: jawaban 200 di sini TIDAK membuktikan sebuah nilai adalah site
+     * key, dan 400 tidak membuktikan nilainya tertukar - endpoint ini pernah
+     * menjawab 200 untuk nilai yang bukan site key. Karena itu hasilnya hanya
+     * dilaporkan apa adanya, tanpa menyimpulkan sebabnya.
+     *
+     * Mengembalikan null bila Google tidak bisa dihubungi, sehingga masalah
+     * jaringan tidak salah dilaporkan sebagai kunci yang keliru.
      */
     private function diterimaGoogle(string $kunci): ?bool
     {
