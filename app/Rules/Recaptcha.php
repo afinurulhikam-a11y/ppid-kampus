@@ -61,7 +61,7 @@ class Recaptcha implements ValidationRule
         $hasil = $response->json();
 
         if (! ($hasil['success'] ?? false)) {
-            Log::info('Token reCAPTCHA ditolak Google', [
+            Log::warning('Token reCAPTCHA ditolak Google', [
                 'action' => $this->action,
                 'error-codes' => $hasil['error-codes'] ?? null,
             ]);
@@ -81,7 +81,7 @@ class Recaptcha implements ValidationRule
         $skor = (float) ($hasil['score'] ?? 0);
 
         if ($skor < (float) config('services.recaptcha.min_score')) {
-            Log::info('Kiriman ditolak karena skor reCAPTCHA rendah', [
+            Log::warning('Kiriman ditolak karena skor reCAPTCHA rendah', [
                 'action' => $this->action,
                 'score' => $skor,
             ]);

@@ -114,7 +114,7 @@ chmod -R 775 storage bootstrap/cache
 | `APP_KEY` terisi | Tanpa ini sesi dan data terenkripsi tidak bisa dibaca |
 | Document root ke `public/` | Mencegah `.env` dan kode sumber diunduh publik |
 | `SESSION_SECURE_COOKIE=true` | Cookie sesi admin tidak terkirim lewat koneksi polos |
-| `LOG_STACK=daily`, `LOG_LEVEL=error` | Mencegah satu file log tumbuh sampai memenuhi disk |
+| `LOG_STACK=daily`, `LOG_LEVEL=warning` | Mencegah log memenuhi disk, tapi penolakan reCAPTCHA tetap tercatat |
 | `RECAPTCHA_SITE_KEY` & `RECAPTCHA_SECRET` | Penyaring bot pada formulir publik |
 | `PPID_EMAIL` terisi | Petugas menerima pemberitahuan permohonan baru |
 | `MAIL_MAILER=smtp` + `MAIL_FROM_ADDRESS` domain instansi | Alamat `example.com` ditolak atau masuk spam |
