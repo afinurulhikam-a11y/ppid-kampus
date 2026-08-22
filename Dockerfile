@@ -25,8 +25,14 @@ RUN npm run build
 # ---------------------------------------------------------------------------
 FROM php:8.3-apache
 
-# Ekstensi yang diminta Laravel, Filament, dan paketnya. intl, zip, dan dom
-# butuh pustaka sistem, jadi dipasang lebih dulu.
+# Paket -dev sengaja tidak dibuang setelah kompilasi. Membuang libicu-dev dan
+# libzip-dev ikut menghapus pustaka runtime-nya (libicu76, libzip5), sehingga
+# ekstensi intl dan zip gagal dimuat saat dijalankan:
+#   Unable to load dynamic library ... cannot open shared object file
+# Selisih ukuran image jauh lebih kecil dibanding risiko kegagalan itu.
+#
+# Ekstensi yang diminta Laravel, Filament, dan paketnya. intl dan zip butuh
+# pustaka sistem, jadi paket -dev-nya dipasang lebih dulu.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libicu-dev \
         libzip-dev \
@@ -39,7 +45,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         pdo_mysql \
         bcmath \
         opcache \
-    && apt-get purge -y --auto-remove libicu-dev libzip-dev libxml2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Pengaturan PHP untuk produksi
