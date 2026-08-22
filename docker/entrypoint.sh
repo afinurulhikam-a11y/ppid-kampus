@@ -103,5 +103,32 @@ php artisan view:cache
 echo "Memeriksa reCAPTCHA..."
 php artisan ppid:cek-recaptcha || echo "(peringatan di atas tidak menghentikan deploy)"
 
+# ---------------------------------------------------------------------------
+# MPM Apache
+#
+# mod_php mensyaratkan MPM prefork, dan Apache menolak jalan bila lebih dari
+# satu MPM aktif. a2dismod saat build ternyata tidak cukup, karena berkas
+# pengaktifnya bisa berasal dari tempat yang tidak dikelola a2enmod. Di sini
+# berkasnya dihapus langsung.
+# ---------------------------------------------------------------------------
+rm -f /etc/apache2/mods-enabled/mpm_event.conf       /etc/apache2/mods-enabled/mpm_event.load       /etc/apache2/mods-enabled/mpm_worker.conf       /etc/apache2/mods-enabled/mpm_worker.load
+
+if [ ! -e /etc/apache2/mods-enabled/mpm_prefork.load ]; then
+    a2enmod mpm_prefork >/dev/null 2>&1 || true
+fi
+
+if ! apache2ctl configtest >/dev/null 2>&1; then
+    echo ""
+    echo "Konfigurasi Apache ditolak. Rinciannya:"
+    apache2ctl configtest 2>&1 || true
+    echo ""
+    echo "Modul MPM di mods-enabled:"
+    ls /etc/apache2/mods-enabled/ | grep -i mpm || echo "  (tidak ada)"
+    echo ""
+    echo "Baris LoadModule mpm di seluruh /etc/apache2:"
+    grep -rn "LoadModule mpm" /etc/apache2/ 2>/dev/null || echo "  (tidak ada)"
+    exit 1
+fi
+
 echo "Siap. Menjalankan Apache."
 exec apache2-foreground
