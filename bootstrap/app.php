@@ -11,7 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->web(append: [
+            \App\Http\Middleware\SetLocale::class,
+            \App\Http\Middleware\SecurityHeaders::class,
+        ]);
+
+        // Di belakang proxy, load balancer, atau Cloudflare, tanpa ini Laravel
+        // mengira koneksi masih HTTP sehingga url() dan redirect menghasilkan
+        // alamat http:// walau pengunjung membuka https://.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

@@ -1,0 +1,419 @@
+/* Panel aksesibilitas. Sebelumnya CSS ini ada di dalam
+   components/accessibility.blade.php lewat @push('styles'), padahal komponen itu
+   di-include setelah @stack('styles') di <head> sudah dirender - jadi gayanya
+   tidak pernah ikut termuat. */
+
+/* Accessibility Toggle Button */
+.accessibility-toggle {
+    position: fixed !important;
+    bottom: 24px !important;
+    right: 24px !important;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #F8C300 0%, #f0b400 100%);
+    color: #03428B;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(248, 195, 0, 0.4);
+    transition: all 0.3s ease;
+    z-index: 9998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    transform: translateZ(0);
+}
+
+.accessibility-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(248, 195, 0, 0.6);
+}
+
+.accessibility-toggle:focus {
+    outline: 3px solid #03428B;
+    outline-offset: 2px;
+}
+
+/* Accessibility Panel */
+.accessibility-panel {
+    position: fixed !important;
+    bottom: 92px !important;
+    right: 24px !important;
+    width: 360px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideInUp 0.3s ease;
+    isolation: isolate;
+    transform: translateZ(0);
+}
+
+.accessibility-panel.active {
+    display: flex;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Access Header */
+.access-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #03428B 0%, #0066cc 100%);
+    color: white;
+    border-bottom: 3px solid #F8C300;
+}
+
+.access-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+/* Access Content */
+.access-content {
+    padding: 16px;
+    overflow-y: auto;
+    max-height: calc(80vh - 80px);
+}
+
+.access-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.access-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.access-content::-webkit-scrollbar-thumb {
+    background: #03428B;
+    border-radius: 10px;
+}
+
+.access-content::-webkit-scrollbar-thumb:hover {
+    background: #0066cc;
+}
+
+/* Access Section */
+.access-section {
+    margin-bottom: 20px;
+}
+
+.access-section h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #03428B;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.access-section h4 i {
+    font-size: 16px;
+}
+
+/* Access Controls (for text size) */
+.access-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.access-btn {
+    flex: 1;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #03428B;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.access-btn:hover {
+    background: #03428B;
+    color: white;
+    border-color: #03428B;
+    transform: translateY(-2px);
+}
+
+/* Access Options */
+.access-option {
+    width: 100%;
+    padding: 14px 16px;
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+.access-option:hover {
+    background: #e9ecef;
+    border-color: #03428B;
+    transform: translateX(4px);
+}
+
+.access-option[aria-pressed="true"] {
+    background: #03428B;
+    color: white;
+    border-color: #03428B;
+}
+
+.access-option[aria-pressed="true"] i {
+    color: #F8C300;
+}
+
+.access-option i {
+    font-size: 18px;
+    min-width: 20px;
+    text-align: center;
+}
+
+.access-option span {
+    flex: 1;
+    text-align: left;
+    font-weight: 500;
+}
+
+/* Reset Button */
+.access-reset {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.access-reset:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* Accessibility Features Applied */
+/* Font Size Classes */
+body {
+    font-size: 16px;
+}
+
+body.font-size-14 {
+    font-size: 14px;
+}
+
+body.font-size-12 {
+    font-size: 12px;
+}
+
+body.font-size-18 {
+    font-size: 18px;
+}
+
+body.font-size-20 {
+    font-size: 20px;
+}
+
+body.font-size-22 {
+    font-size: 22px;
+}
+
+body.font-size-24 {
+    font-size: 24px;
+}
+
+/* When user changes text size, ensure page text actually follows the new base size.
+   Many components use fixed px values; in accessibility mode we override common text elements
+   (scoped to #site-shell so the accessibility UI itself isn't affected). */
+body[class*="font-size-"] #site-shell :where(p, a, li, span, small, label, input, button, textarea, select, option, td, th) {
+    font-size: 1em !important;
+    line-height: 1.6 !important;
+}
+
+body[class*="font-size-"] #site-shell :where(h1) { font-size: 2em !important; line-height: 1.2 !important; }
+body[class*="font-size-"] #site-shell :where(h2) { font-size: 1.75em !important; line-height: 1.25 !important; }
+body[class*="font-size-"] #site-shell :where(h3) { font-size: 1.5em !important; line-height: 1.3 !important; }
+body[class*="font-size-"] #site-shell :where(h4) { font-size: 1.25em !important; line-height: 1.35 !important; }
+body[class*="font-size-"] #site-shell :where(h5) { font-size: 1.1em !important; line-height: 1.4 !important; }
+body[class*="font-size-"] #site-shell :where(h6) { font-size: 1em !important; line-height: 1.45 !important; }
+
+/* Filter-based modes must NOT be on body.
+   Applying filter to an ancestor can cause some browsers to treat position:fixed as anchored to that ancestor.
+   We apply filter to #site-shell so the floating accessibility button stays truly floating. */
+#site-shell.high-contrast {
+    filter: contrast(150%);
+}
+
+/* Keep accessibility UI unaffected by page filter */
+#site-shell.high-contrast ~ .accessibility-toggle,
+#site-shell.high-contrast ~ .accessibility-panel,
+#site-shell.high-contrast ~ .reading-guide {
+    filter: none !important;
+}
+
+/* Other filter modes */
+#site-shell.grayscale {
+    filter: grayscale(100%);
+}
+
+#site-shell.invert-colors {
+    filter: invert(100%);
+}
+
+body.dyslexia-font,
+body.dyslexia-font * {
+    font-family: 'Comic Sans MS', 'Arial', sans-serif !important;
+}
+
+body.wide-line-height * {
+    line-height: 2 !important;
+}
+
+body.wide-letter-spacing * {
+    letter-spacing: 0.12em !important;
+}
+
+body.highlight-links a {
+    background: #F8C300 !important;
+    color: #000 !important;
+    padding: 2px 4px !important;
+    border-radius: 3px !important;
+    font-weight: 600 !important;
+}
+
+body.big-cursor,
+body.big-cursor * {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="black" stroke="white" stroke-width="2" d="M2 2 L2 26 L10 18 L15 28 L18 27 L13 17 L22 17 Z"/></svg>') 0 0, auto !important;
+}
+
+body.reduce-animations,
+body.reduce-animations * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Reading Guide */
+.reading-guide {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #F8C300;
+    box-shadow: 0 0 10px rgba(248, 195, 0, 0.8);
+    pointer-events: none;
+    z-index: 9997;
+    display: none;
+}
+
+.reading-guide.active {
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .accessibility-panel {
+        width: calc(100% - 32px);
+        right: 16px;
+        bottom: 76px;
+        max-height: 70vh;
+    }
+    
+    .accessibility-toggle {
+        right: 16px;
+        bottom: 16px;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .access-header h3 {
+        font-size: 18px;
+    }
+    
+    .access-option {
+        padding: 12px;
+        font-size: 13px;
+    }
+    
+    .access-btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+/* High contrast for panel itself */
+#site-shell.high-contrast ~ .accessibility-panel {
+    border: 3px solid #F8C300;
+}
+
+#site-shell.high-contrast ~ .accessibility-toggle {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Print styles - hide accessibility panel */
+@media print {
+    .accessibility-toggle,
+    .accessibility-panel {
+        display: none !important;
+    }
+}

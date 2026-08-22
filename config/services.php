@@ -35,4 +35,27 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Google reCAPTCHA v3
+    |--------------------------------------------------------------------------
+    |
+    | Penyaring bot untuk formulir publik. Selama 'secret' masih kosong,
+    | pemeriksaan reCAPTCHA dilewati sepenuhnya sehingga formulir tetap bisa
+    | dipakai - berguna saat pengembangan lokal dan saat kunci belum sempat
+    | diisi ketika deploy. Batas laju kiriman di routes/web.php tetap berlaku
+    | apa pun keadaannya.
+    |
+    | reCAPTCHA v3 memberi skor 0.0 (kemungkinan bot) sampai 1.0 (kemungkinan
+    | manusia). Naikkan min_score bila spam masih lolos, turunkan bila ada
+    | pemohon asli yang tertolak.
+    |
+    */
+
+    'recaptcha' => [
+        'site_key' => env('RECAPTCHA_SITE_KEY'),
+        'secret' => env('RECAPTCHA_SECRET'),
+        'min_score' => (float) env('RECAPTCHA_MIN_SCORE', 0.5),
+    ],
+
 ];

@@ -1,59 +1,181 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PPID Politeknik Negeri Semarang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website Pejabat Pengelola Informasi dan Dokumentasi (PPID) Polines. Laravel 12 + Filament 5,
+frontend Vite + Tailwind, database MySQL.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Halaman informasi publik dalam 4 bahasa (`id`, `en`, `zh`, `ar`) di bawah prefix locale, misal `/id/profil/kontak`
+- Formulir permintaan informasi dan pernyataan keberatan, masing-masing memberi nomor registrasi
+  (`REQ-YYYYMM-000001` dan `OBJ-YYYYMM-000001`)
+- Halaman `/id/tracking` untuk memantau status permohonan dengan nomor registrasi + email
+- Survey kepuasan layanan dan manajemen berita
+- Panel admin Filament di `/admin` untuk membalas permohonan dan mengelola konten
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan di mesin baru
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```bash
+composer setup
+```
 
-## Learning Laravel
+Perintah itu menjalankan `composer install`, menyalin `.env.example` ke `.env`, membuat app key,
+menjalankan migration, membuat symlink storage, lalu `npm install` dan `npm run build`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Sebelum menjalankannya, buat database kosong bernama `ppid_kampus` (atau sesuaikan `DB_DATABASE`
+di `.env`). Setelah selesai, buat akun admin panel:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+php artisan make:filament-user
+```
 
-## Laravel Sponsors
+Untuk pengembangan sehari-hari:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+composer dev     # server + queue + log + vite sekaligus
+php artisan test # menjalankan seluruh test
+```
 
-### Premium Partners
+Sebelum deploy, jalankan test **tanpa server Vite berjalan** (hentikan `composer dev` dan pastikan
+`public/hot` tidak ada). Selama file itu ada, seluruh aset dilayani server Vite dev yang menerima
+path apa pun, sehingga rujukan aset yang hilang dari hasil build tidak akan ketahuan sampai situs
+sudah live.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Deploy ke server publik
 
-## Contributing
+```bash
+composer deploy
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Script itu menghapus `public/hot`, memasang dependensi tanpa paket pengembangan, menjalankan
+migration, membuat symlink storage, membangun aset, lalu menyimpan cache konfigurasi dan route.
 
-## Code of Conduct
+### Konfigurasi web server
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Document root **harus** menunjuk ke folder `public/`, bukan ke akar project. Kalau tidak, seluruh
+isi `.env`, kode, dan `vendor/` bisa diunduh siapa saja lewat browser.
 
-## Security Vulnerabilities
+**Apache** — sudah tersedia `public/.htaccess`; pastikan `mod_rewrite` aktif dan `AllowOverride All`
+untuk direktori tersebut.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```apache
+<VirtualHost *:443>
+    ServerName ppid.polines.ac.id
+    DocumentRoot /var/www/ppid-kampus/public
 
-## License
+    <Directory /var/www/ppid-kampus/public>
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Nginx**
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name ppid.polines.ac.id;
+    root /var/www/ppid-kampus/public;
+    index index.php;
+
+    client_max_body_size 8M;   # unggahan gambar berita
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~ /\.(?!well-known).* { deny all; }
+}
+```
+
+### Hak akses folder
+
+Hanya dua folder yang perlu bisa ditulis oleh proses web server:
+
+```bash
+chown -R www-data:www-data storage bootstrap/cache
+chmod -R 775 storage bootstrap/cache
+```
+
+### Checklist sebelum go-live
+
+| Periksa | Kenapa penting |
+| --- | --- |
+| `public/hot` tidak ada | Kalau ada, `@vite()` menunjuk server Vite dev dan **seluruh CSS/JS mati** |
+| `APP_DEBUG=false` | `true` membocorkan stack trace, path server, query SQL, dan potongan `.env` |
+| `APP_ENV=production` | Mengaktifkan pemaksaan HTTPS pada semua tautan dan redirect |
+| `APP_URL` domain asli | Dipakai untuk canonical, sitemap, dan tautan di dalam email |
+| `APP_KEY` terisi | Tanpa ini sesi dan data terenkripsi tidak bisa dibaca |
+| Document root ke `public/` | Mencegah `.env` dan kode sumber diunduh publik |
+| `SESSION_SECURE_COOKIE=true` | Cookie sesi admin tidak terkirim lewat koneksi polos |
+| `LOG_STACK=daily`, `LOG_LEVEL=error` | Mencegah satu file log tumbuh sampai memenuhi disk |
+| `RECAPTCHA_SITE_KEY` & `RECAPTCHA_SECRET` | Penyaring bot pada formulir publik |
+| `PPID_EMAIL` terisi | Petugas menerima pemberitahuan permohonan baru |
+| `MAIL_MAILER=smtp` + `MAIL_FROM_ADDRESS` domain instansi | Alamat `example.com` ditolak atau masuk spam |
+| Akun admin dibuat | `php artisan make:filament-user` |
+| Buka `/admin` dan `/id` | Memastikan panel dan situs publik sama-sama hidup |
+
+Setelah `.env` diubah di server, jalankan `php artisan optimize` agar cache konfigurasi ikut
+diperbarui. Melewatkan langkah ini membuat perubahan `.env` tidak berpengaruh sama sekali.
+
+### Proteksi bot
+
+Formulir publik disaring Google reCAPTCHA v3. Daftarkan domain di
+<https://www.google.com/recaptcha/admin>, lalu isi `RECAPTCHA_SITE_KEY` dan `RECAPTCHA_SECRET`.
+
+Selama `RECAPTCHA_SECRET` kosong, pemeriksaan dilewati dan formulir tetap bisa dipakai — berguna saat
+pengembangan. Batas laju kiriman (5 per menit per IP untuk formulir, 15 untuk tracking) selalu aktif
+apa pun keadaannya, sehingga tetap ada perlindungan meski reCAPTCHA belum dipasang atau server Google
+sedang tidak bisa dijangkau.
+
+Bila ada pemohon asli yang tertolak, turunkan `RECAPTCHA_MIN_SCORE`. Bila spam masih lolos, naikkan.
+Penolakan dicatat di log dengan skornya, jadi angka yang tepat bisa dilihat dari sana.
+
+## Yang harus ikut dipindahkan secara manual
+
+Dua hal ini tidak ikut di repository dan harus disalin sendiri saat project dipindah:
+
+1. **Isi database.** Ekspor dari mesin lama (`mysqldump ppid_kampus > ppid_kampus.sql`) lalu impor
+   di mesin baru. Migration hanya membuat struktur tabel, bukan datanya.
+2. **Folder `storage/app/public/`.** Berisi gambar berita yang diunggah lewat panel admin. Folder ini
+   sengaja tidak ikut git, sedangkan kolom `news.image` di database menunjuk ke sana - kalau tidak
+   disalin, gambar berita akan rusak.
+
+`.env` juga tidak ikut git. Isi ulang dari `.env.example`, terutama `DB_PASSWORD`, `PPID_EMAIL`, dan
+konfigurasi `MAIL_*` bila email ingin benar-benar terkirim (default `MAIL_MAILER=log` hanya mencatat
+ke `storage/logs/laravel.log`).
+
+## Email yang dikirim sistem
+
+| Kapan | Ke siapa | Isi |
+| --- | --- | --- |
+| Permohonan informasi masuk | Pemohon | Konfirmasi berikut nomor registrasi dan tautan tracking |
+| Permohonan informasi masuk | `PPID_EMAIL` | Pemberitahuan permohonan baru + tautan panel admin |
+| Pernyataan keberatan masuk | `PPID_EMAIL` | Pemberitahuan keberatan baru + tautan panel admin |
+
+`PPID_EMAIL` diatur lewat `config/ppid.php`. Kalau dikosongkan, pemberitahuan ke petugas dilewati -
+permohonan tetap tersimpan dan tetap terlihat di panel admin. Kegagalan pengiriman email tidak pernah
+membatalkan permohonan; penyebabnya dicatat di `storage/logs/laravel.log`.
+
+## Struktur singkat
+
+| Lokasi | Isi |
+| --- | --- |
+| `routes/web.php` | Seluruh route publik, dikelompokkan per locale |
+| `app/Http/Controllers/` | Formulir, tracking, berita, survey |
+| `app/Models/Concerns/GeneratesNomorRegistrasi.php` | Penomoran registrasi anti-tabrakan |
+| `app/Filament/Resources/` | Panel admin |
+| `app/Mail/` | Template email konfirmasi dan pemberitahuan |
+| `resources/views/` | Halaman Blade, dikelompokkan per menu |
+| `resources/css/partials/` | CSS header, footer, dan panel aksesibilitas |
+| `lang/` | Terjemahan 4 bahasa, jumlah kunci harus selalu sama |
+| `app/Rules/Recaptcha.php` | Verifikasi reCAPTCHA; nonaktif bila kunci kosong |
+| `app/Http/Middleware/SecurityHeaders.php` | Header keamanan halaman publik |
+| `resources/views/errors/` | Halaman 404/419/429/500/503 bergaya situs |
+| `config/ppid.php` | Email petugas penerima pemberitahuan |

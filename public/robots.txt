@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Panel admin tidak perlu diindeks mesin pencari.
+Disallow: /admin
+
+Sitemap: /sitemap.xml
