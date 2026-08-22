@@ -6,7 +6,7 @@
 
 <section class="features">
     <div class="features-container">
-        <h2 class="section-title">Profile PPID</h2>
+        <h1 class="section-title">Profile PPID</h1>
         
         {{-- Deskripsi Polines --}}
         <div class="content-section">
@@ -21,7 +21,7 @@
 
         {{-- SOP Layanan --}}
         <div class="content-section">
-            <h3 class="content-subtitle">SOP Layanan Informasi Publik</h3>
+            <h2 class="content-subtitle">SOP Layanan Informasi Publik</h2>
             <div class="content-list">
                 <div class="list-item-simple">
                     <span class="bullet">•</span>
@@ -56,7 +56,7 @@
 
         {{-- Formulir --}}
         <div class="content-section">
-            <h3 class="content-subtitle">Formulir terkait dengan Keterbukaan Informasi Publik:</h3>
+            <h2 class="content-subtitle">Formulir terkait dengan Keterbukaan Informasi Publik:</h2>
             <div class="content-list">
                 <div class="list-item-simple">
                     <span class="bullet">•</span>
@@ -79,7 +79,7 @@
 
         {{-- Dasar Hukum --}}
         <div class="content-section">
-            <h3 class="content-subtitle">Dasar Hukum Layanan Informasi Publik:</h3>
+            <h2 class="content-subtitle">Dasar Hukum Layanan Informasi Publik:</h2>
             <div class="content-list">
                 <div class="list-item-simple">
                     <span class="bullet">•</span>
@@ -102,7 +102,7 @@
 
         {{-- Laporan Akses --}}
         <div class="content-section">
-            <h3 class="content-subtitle">Laporan Akses Informasi Publik</h3>
+            <h2 class="content-subtitle">Laporan Akses Informasi Publik</h2>
             <div class="content-list">
                 <div class="list-item-simple">
                     <span class="bullet">•</span>
@@ -121,7 +121,7 @@
 
         {{-- Kegiatan Pelayanan --}}
         <div class="content-section">
-            <h3 class="content-subtitle">Kegiatan Pelayanan Informasi Publik</h3>
+            <h2 class="content-subtitle">Kegiatan Pelayanan Informasi Publik</h2>
             <div class="content-list">
                 <div class="list-item-simple">
                     <span class="bullet">•</span>
@@ -136,7 +136,7 @@
 
         {{-- SK Pengangkatan --}}
         <div class="content-section">
-            <h3 class="content-subtitle">SK Pengangkatan Tim PPID</h3>
+            <h2 class="content-subtitle">SK Pengangkatan Tim PPID</h2>
             <div class="table-responsive">
                 <table class="info-table">
                     <thead>

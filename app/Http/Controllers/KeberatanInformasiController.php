@@ -54,13 +54,6 @@ class KeberatanInformasiController extends Controller
             'telepon_kuasa.regex' => 'Nomor telepon kuasa hanya boleh berisi angka, spasi, dan tanda + ( ) - .',
             'alasan.required' => 'Pilih minimal satu alasan pengajuan keberatan.',
             'alasan.*.in' => 'Alasan keberatan yang dipilih tidak dikenali.',
-        ], [
-            'nomor_pendaftaran' => 'nomor pendaftaran',
-            'tujuan_penggunaan' => 'tujuan penggunaan',
-            'nama_kuasa' => 'nama kuasa',
-            'alamat_kuasa' => 'alamat kuasa',
-            'telepon_kuasa' => 'telepon kuasa',
-            'tanggal_tanggapan' => 'tanggal tanggapan',
         ]);
 
         unset($validated['recaptcha_token']);

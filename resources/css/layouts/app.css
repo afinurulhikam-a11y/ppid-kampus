@@ -2,3 +2,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+/* Tautan lompat: tersembunyi sampai difokuskan lewat keyboard. */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10000;
+    padding: 12px 20px;
+    background: #03428B;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+    left: 0;
+    outline: 3px solid #F8C300;
+    outline-offset: 2px;
+}
+
+#konten-utama:focus {
+    outline: none;
+}

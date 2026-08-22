@@ -6,7 +6,7 @@
 
 <section class="features">
     <div class="features-container">
-        <h2 class="section-title">Struktur Organisasi PPID</h2>
+        <h1 class="section-title">Struktur Organisasi PPID</h1>
         <p class="section-subtitle">Struktur Organisasi Pejabat Pengelola Informasi dan Dokumentasi (PPID) Politeknik Negeri Semarang</p>
         
         <div class="content-section">

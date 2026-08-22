@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Jadwal Pelayanan Informasi Publik</h2>
+        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Jadwal Pelayanan Informasi Publik</h1>
 
         <div class="content-section">
             

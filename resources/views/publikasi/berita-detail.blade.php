@@ -75,7 +75,7 @@
                         @endif
                     </div>
                     <div class="related-content">
-                        <h3 class="related-news-title">{{ $item->title }}</h3>
+                        <h2 class="related-news-title">{{ $item->title }}</h2>
                         <p class="related-date">
                             <i class="fas fa-calendar"></i>
                             {{ $item->published_at->format('d M Y') }}

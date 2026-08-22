@@ -21,7 +21,21 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    public const PERAN_ADMIN = 'admin';
+
+    public const PERAN_PETUGAS = 'petugas';
+
+    /**
+     * Admin berwenang penuh: mengelola berita, menghapus data, dan mengatur
+     * akun. Petugas hanya membaca dan membalas permohonan.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === self::PERAN_ADMIN;
+    }
 
     /**
      * The attributes that should be hidden for serialization.

@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">{{ strtoupper(__('messages.info_serta_merta.title')) }}</h2>
+        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">{{ strtoupper(__('messages.info_serta_merta.title')) }}</h1>
 
         <div class="content-section">
             <p style="text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 700px; line-height: 1.6;">

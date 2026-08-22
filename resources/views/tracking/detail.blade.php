@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Detail Permohonan</h2>
+        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Detail Permohonan</h1>
 
         <div class="content-section">
             

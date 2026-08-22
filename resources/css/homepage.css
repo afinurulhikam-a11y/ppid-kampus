@@ -1,7 +1,11 @@
 /* Import CSS files */
 /* Font Awesome dibundel lokal, bukan dari CDN, supaya ikon tetap tampil di
    jaringan yang memblokir CDN pihak ketiga dan supaya CSP bisa diketatkan. */
-@import '@fortawesome/fontawesome-free/css/all.min.css';
+/* Hanya gaya 'solid' yang dimuat. Ikon 'regular' diganti padanan solid dan
+   ikon media sosial dijadikan SVG inline di footer, sehingga font 'brands'
+   (115 KB) dan 'regular' (19 KB) tidak perlu ikut diunduh pengunjung. */
+@import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+@import '@fortawesome/fontawesome-free/css/solid.min.css';
 @import './partials/header.css';
 @import './partials/footer.css';
 @import './partials/accessibility.css';
@@ -468,7 +472,7 @@ body.menu-open {
     border-radius: 50%;
 }
 
-.item-content h4 {
+.item-content h3 {
     font-size: 20px;
     font-weight: 700;
     color: #03428B;
@@ -925,7 +929,7 @@ body.menu-open {
         font-size: 20px;
     }
     
-    .item-content h4 {
+    .item-content h3 {
         font-size: 18px;
     }
     
@@ -993,7 +997,7 @@ body.menu-open {
         font-size: 18px;
     }
     
-    .item-content h4 {
+    .item-content h3 {
         font-size: 16px;
         margin-bottom: 8px;
     }

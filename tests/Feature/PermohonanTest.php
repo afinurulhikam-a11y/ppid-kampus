@@ -82,8 +82,9 @@ class PermohonanTest extends TestCase
 
         $this->post('/id/formulir/permintaaninformasi', $this->dataPermintaan());
 
-        Mail::assertSent(PermintaanInformasiMail::class, fn ($mail) => $mail->hasTo('pemohon@example.com'));
-        Mail::assertSent(PermohonanBaruMail::class, fn ($mail) => $mail->hasTo('petugas@ppid.test'));
+        // Mailable memakai antrean, jadi diperiksa dengan assertQueued.
+        Mail::assertQueued(PermintaanInformasiMail::class, fn ($mail) => $mail->hasTo('pemohon@example.com'));
+        Mail::assertQueued(PermohonanBaruMail::class, fn ($mail) => $mail->hasTo('petugas@ppid.test'));
     }
 
     public function test_petugas_diberi_tahu_saat_ada_keberatan_baru(): void
@@ -93,7 +94,7 @@ class PermohonanTest extends TestCase
 
         $this->post('/id/formulir/keberataninformasi', $this->dataKeberatan());
 
-        Mail::assertSent(PermohonanBaruMail::class, fn ($mail) => $mail->hasTo('petugas@ppid.test'));
+        Mail::assertQueued(PermohonanBaruMail::class, fn ($mail) => $mail->hasTo('petugas@ppid.test'));
     }
 
     public function test_pemberitahuan_dilewati_kalau_email_petugas_belum_diisi(): void
@@ -105,7 +106,7 @@ class PermohonanTest extends TestCase
 
         // Permohonan tetap harus berhasil walau petugas tidak diberi tahu.
         $response->assertSessionHas('success');
-        Mail::assertNotSent(PermohonanBaruMail::class);
+        Mail::assertNotQueued(PermohonanBaruMail::class);
     }
 
     public function test_panel_admin_dilayani_di_path_admin(): void

@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">Lacak Permohonan Anda</h2>
+        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">Lacak Permohonan Anda</h1>
 
         <div class="content-section">
             <p style="text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 800px; line-height: 1.6;">
@@ -67,7 +67,7 @@
                 </form>
 
                 <div class="info-box">
-                    <h4><i class="fas fa-info-circle"></i> Informasi Penting</h4>
+                    <h2><i class="fas fa-info-circle"></i> Informasi Penting</h2>
                     <ul>
                         <li>Nomor registrasi dikirimkan ke email Anda setelah berhasil mengajukan permohonan</li>
                         <li>Pastikan email yang dimasukkan sama dengan email saat pengajuan</li>

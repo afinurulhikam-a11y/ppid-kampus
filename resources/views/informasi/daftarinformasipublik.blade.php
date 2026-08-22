@@ -9,7 +9,7 @@
         </div>
 
         <div class="pdf-viewer-container">
-            <iframe 
+            <iframe title="Daftar Informasi Publik (PDF)" 
                 src="{{ asset('assets/documents/SK No 0382F Daftar Informasi Publik yg Bersifat Terbuka Stempel.pdf') }}" 
                 width="100%" 
                 height="800px"
@@ -142,7 +142,7 @@
 }
 </style>
 
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
 // Fallback for browsers that don't support PDF viewing
 document.addEventListener('DOMContentLoaded', function() {
     const iframe = document.querySelector('.pdf-viewer-container iframe');

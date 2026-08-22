@@ -8,7 +8,7 @@
         </div>
 
         <div class="pdf-viewer-container">
-            <iframe 
+            <iframe title="Maklumat Pelayanan Informasi Publik (PDF)" 
                 src="{{ asset('assets/documents/maklumat.pdf') }}" 
                 width="100%" 
                 height="800px"
@@ -160,7 +160,7 @@
 }
 </style>
 
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
 // Fallback for browsers that don't support PDF viewing
 document.addEventListener('DOMContentLoaded', function() {
     const iframe = document.querySelector('.pdf-viewer-container iframe');

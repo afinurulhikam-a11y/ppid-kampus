@@ -6,11 +6,11 @@
 
 <section class="features">
     <div class="features-container">
-        <h2 class="section-title">KONTAK</h2>
+        <h1 class="section-title">KONTAK</h1>
         
         {{-- Kontak Information --}}
         <div class="content-section">
-            <h3 class="content-subtitle">POLITEKNIK NEGERI SEMARANG</h3>
+            <h2 class="content-subtitle">POLITEKNIK NEGERI SEMARANG</h2>
             <div class="contact-box">
                 <div class="contact-item">
                     <i class="fas fa-map-marker-alt contact-icon"></i>

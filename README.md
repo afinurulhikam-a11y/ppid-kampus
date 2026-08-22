@@ -118,7 +118,9 @@ chmod -R 775 storage bootstrap/cache
 | `RECAPTCHA_SITE_KEY` & `RECAPTCHA_SECRET` | Penyaring bot pada formulir publik |
 | `PPID_EMAIL` terisi | Petugas menerima pemberitahuan permohonan baru |
 | `MAIL_MAILER=smtp` + `MAIL_FROM_ADDRESS` domain instansi | Alamat `example.com` ditolak atau masuk spam |
-| Akun admin dibuat | `php artisan make:filament-user` |
+| Akun admin dibuat | `php artisan make:filament-user` lalu `ppid:set-role ... admin` |
+| `APP_KEY` dicadangkan | NIK terenkripsi dengannya; hilang berarti data tidak terbaca |
+| Domain terdaftar di reCAPTCHA | Tanpa itu skrip Google ditolak dan formulir tidak bisa dikirim |
 | Buka `/admin` dan `/id` | Memastikan panel dan situs publik sama-sama hidup |
 
 Setelah `.env` diubah di server, jalankan `php artisan optimize` agar cache konfigurasi ikut
@@ -136,6 +138,76 @@ sedang tidak bisa dijangkau.
 
 Bila ada pemohon asli yang tertolak, turunkan `RECAPTCHA_MIN_SCORE`. Bila spam masih lolos, naikkan.
 Penolakan dicatat di log dengan skornya, jadi angka yang tepat bisa dilihat dari sana.
+
+### Akun dan peran
+
+Buat akun pertama dengan `php artisan make:filament-user`, lalu naikkan ke admin:
+
+```bash
+php artisan ppid:set-role email@polines.ac.id admin
+```
+
+Akun baru selalu berperan **petugas**. Perbedaannya:
+
+| | Admin | Petugas |
+| --- | --- | --- |
+| Membaca permohonan, keberatan, survey | ya | ya |
+| Membalas permohonan dan keberatan | ya | ya |
+| Menghapus data apa pun | ya | tidak |
+| Mengelola berita | ya | tidak |
+
+Penghapusan dibatasi karena permohonan warga adalah catatan resmi, dan jawaban
+survey yang hilang membiaskan statistik layanan.
+
+### Pengiriman email di latar belakang
+
+Bawaannya `QUEUE_CONNECTION=sync`: email dikirim saat formulir disubmit, aman
+tanpa persiapan apa pun, tetapi pemohon menunggu sampai SMTP merespons. Untuk
+membuat pengiriman berjalan di latar belakang, ubah ke `database` **dan**
+jalankan worker sebagai service:
+
+```ini
+# /etc/systemd/system/ppid-queue.service
+[Unit]
+Description=Antrean PPID Polines
+After=network.target
+
+[Service]
+User=www-data
+Restart=always
+ExecStart=/usr/bin/php /var/www/ppid-kampus/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Tanpa worker yang berjalan, `database` membuat email menumpuk di tabel `jobs`
+dan tidak pernah terkirim.
+
+### Mencadangkan data
+
+Dua hal yang perlu dicadangkan rutin, dan **ketiganya harus disimpan bersama**:
+
+```bash
+# 1. Basis data
+mysqldump -u root -p ppid_kampus | gzip > ppid-$(date +%F).sql.gz
+
+# 2. Berkas unggahan (gambar berita)
+tar czf storage-$(date +%F).tar.gz storage/app/public
+
+# 3. APP_KEY dari .env  <- tanpa ini, NIK pada cadangan tidak bisa dibuka lagi
+grep APP_KEY .env
+```
+
+NIK pemohon disimpan dalam keadaan terenkripsi memakai `APP_KEY`. Mengganti
+atau kehilangan `APP_KEY` membuat seluruh NIK yang tersimpan tidak dapat dibaca
+kembali, dan tidak ada cara memulihkannya.
+
+Jadwalkan lewat cron, misalnya tiap malam pukul 02.00:
+
+```cron
+0 2 * * * cd /var/www/ppid-kampus && mysqldump -u root -pRAHASIA ppid_kampus | gzip > /var/backups/ppid-$(date +\%F).sql.gz
+```
 
 ## Yang harus ikut dipindahkan secara manual
 
@@ -179,3 +251,5 @@ membatalkan permohonan; penyebabnya dicatat di `storage/logs/laravel.log`.
 | `app/Http/Middleware/SecurityHeaders.php` | Header keamanan halaman publik |
 | `resources/views/errors/` | Halaman 404/419/429/500/503 bergaya situs |
 | `config/ppid.php` | Email petugas penerima pemberitahuan |
+| `app/Policies/` | Pembagian wewenang admin dan petugas |
+| `lang/id/validation.php` | Pesan validasi berbahasa Indonesia |

@@ -12,6 +12,19 @@ class SurveyKepuasanController extends Controller
 {
     public function submit(Request $request)
     {
+        // Cegah kiriman ganda: satu email hanya sekali per jam, supaya satu
+        // orang tidak bisa mengisi berulang kali dan membiaskan statistik.
+        $baruSaja = SurveyKepuasan::where('email', $request->input('email'))
+            ->where('created_at', '>', now()->subHour())
+            ->exists();
+
+        if ($baruSaja) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Survey dari email ini sudah kami terima. Terima kasih atas masukan Anda.',
+            ], 429);
+        }
+
         $validator = Validator::make($request->all(), [
             'nama' => 'required|string|max:255',
             'email' => 'required|email|max:255',

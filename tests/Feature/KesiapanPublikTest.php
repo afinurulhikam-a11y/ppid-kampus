@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\PermintaanInformasi;
 use App\Rules\Recaptcha;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -164,6 +166,65 @@ class KesiapanPublikTest extends TestCase
         $this->assertStringContainsString("default-src 'self'", $response->headers->get('Content-Security-Policy'));
     }
 
+    // ---------- Survey ----------
+
+    public function test_survey_menolak_kiriman_kedua_dari_email_yang_sama(): void
+    {
+        $this->postJson('/id/publikasi/surveykepuasan/submit', $this->dataSurvey())
+            ->assertCreated();
+
+        $this->postJson('/id/publikasi/surveykepuasan/submit', $this->dataSurvey())
+            ->assertStatus(429);
+
+        $this->assertDatabaseCount('survey_kepuasans', 1);
+    }
+
+    public function test_survey_mengembalikan_kesalahan_per_kolom(): void
+    {
+        $response = $this->postJson('/id/publikasi/surveykepuasan/submit', $this->dataSurvey([
+            'email' => 'bukan-email',
+            'akses_informasi' => 9,
+        ]));
+
+        // Halaman survey menampilkan daftar ini satu per satu, jadi strukturnya
+        // harus tetap ada - bukan sekadar satu pesan umum.
+        $response->assertStatus(422);
+        $response->assertJsonStructure(['success', 'message', 'errors' => ['email', 'akses_informasi']]);
+    }
+
+    // ---------- Data pribadi ----------
+
+    public function test_nik_tersimpan_dalam_keadaan_terenkripsi(): void
+    {
+        Mail::fake();
+
+        $permintaan = PermintaanInformasi::create($this->dataPermintaan());
+
+        $mentah = DB::table('permintaan_informasi')->where('id', $permintaan->id)->value('nik');
+
+        $this->assertNotSame('3374010101900001', $mentah, 'NIK tidak boleh tersimpan apa adanya');
+        $this->assertSame('3374010101900001', $permintaan->fresh()->nik, 'NIK harus terbaca kembali lewat model');
+    }
+
+    // ---------- Aksesibilitas ----------
+
+    public function test_halaman_menyediakan_tautan_lompat_ke_konten(): void
+    {
+        $response = $this->get('/id');
+
+        $response->assertSee('class="skip-link"', false);
+        $response->assertSee('id="konten-utama"', false);
+    }
+
+    public function test_setiap_halaman_punya_satu_h1(): void
+    {
+        foreach (['/id', '/id/profil/kontak', '/id/publikasi/berita', '/id/tracking'] as $path) {
+            $isi = $this->get($path)->getContent();
+
+            $this->assertSame(1, substr_count($isi, '<h1'), "Halaman {$path} harus punya tepat satu <h1>");
+        }
+    }
+
     // ---------- Mode produksi ----------
 
     public function test_error_produksi_tidak_membocorkan_stack_trace(): void
@@ -191,6 +252,21 @@ class KesiapanPublikTest extends TestCase
         Http::fake([
             'www.google.com/recaptcha/api/siteverify' => Http::response($jawaban),
         ]);
+    }
+
+    private function dataSurvey(array $ganti = []): array
+    {
+        return array_merge([
+            'nama' => 'Responden Uji',
+            'email' => 'responden@example.com',
+            'jenis_layanan' => 'Permohonan Informasi',
+            'akses_informasi' => 4,
+            'kecepatan_pelayanan' => 4,
+            'kejelasan_informasi' => 4,
+            'sikap_petugas' => 5,
+            'prosedur_pelayanan' => 4,
+            'sarana_prasarana' => 4,
+        ], $ganti);
     }
 
     private function dataPermintaan(array $ganti = []): array

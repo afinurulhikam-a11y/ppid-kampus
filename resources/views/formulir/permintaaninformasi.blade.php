@@ -6,7 +6,7 @@
 
 <section class="features">
     <div class="features-container">
-        <h2 class="section-title">{{ __('messages.request_form.title') }}</h2>
+        <h1 class="section-title">{{ __('messages.request_form.title') }}</h1>
         <p class="section-subtitle">{{ __('messages.request_form.subtitle') }}</p>
         
         @if(session('success'))
@@ -37,7 +37,7 @@
                 @csrf
                 
                 <div class="form-section">
-                    <h3 class="form-section-title">A. RINCIAN INFORMASI YANG DIBUTUHKAN</h3>
+                    <h2 class="form-section-title">A. RINCIAN INFORMASI YANG DIBUTUHKAN</h2>
                     
                     <div class="form-group">
                         <label for="rincian_informasi" class="form-label">1. Rincian Informasi yang Dibutuhkan <span class="required">*</span></label>
@@ -51,7 +51,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h3 class="form-section-title">B. DATA PEMOHON</h3>
+                    <h2 class="form-section-title">B. DATA PEMOHON</h2>
                     
                     <div class="form-group">
                         <label for="nama" class="form-label">Nama Lengkap <span class="required">*</span></label>
@@ -100,7 +100,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h3 class="form-section-title">C. CARA MEMPEROLEH INFORMASI</h3>
+                    <h2 class="form-section-title">C. CARA MEMPEROLEH INFORMASI</h2>
                     
                     <div class="form-group">
                         <label class="form-label">Pilih cara memperoleh informasi <span class="required">*</span></label>
@@ -126,7 +126,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h3 class="form-section-title">D. FORMAT BAHAN INFORMASI</h3>
+                    <h2 class="form-section-title">D. FORMAT BAHAN INFORMASI</h2>
                     
                     <div class="form-group">
                         <label class="form-label">Pilih format bahan informasi <span class="required">*</span></label>
@@ -159,7 +159,7 @@
     </div>
 </section>
 
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
 document.addEventListener('DOMContentLoaded', function() {
     const caraMemperolehRadios = document.querySelectorAll('input[name="cara_memperoleh"]');
     const formatTercetakRadio = document.querySelector('input[name="format_informasi"][value="tercetak"]');

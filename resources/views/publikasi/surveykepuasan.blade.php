@@ -237,6 +237,13 @@
                 </div>
             </form>
 
+            <div class="survey-errors" id="surveyErrors" role="alert" style="display: none;">
+                <p class="survey-errors-title">
+                    <i class="fas fa-exclamation-circle"></i> Periksa kembali isian berikut:
+                </p>
+                <ul id="surveyErrorList"></ul>
+            </div>
+
             <div class="success-message" id="successMessage" style="display: none;">
                 <div class="success-content">
                     <i class="fas fa-check-circle"></i>
@@ -492,11 +499,56 @@
         padding: 14px 24px;
     }
 }
+
+.survey-errors {
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: #fdecea;
+    border-left: 4px solid #c62828;
+    border-radius: 6px;
+    color: #7f1d1d;
+}
+.survey-errors-title {
+    margin: 0 0 8px 0;
+    font-weight: 600;
+}
+.survey-errors ul {
+    margin: 0;
+    padding-left: 22px;
+}
+.survey-errors li {
+    margin-bottom: 4px;
+    line-height: 1.6;
+}
 </style>
 
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
+// Menampilkan kesalahan per kolom, bukan satu alert yang tidak menyebut
+// kolom mana yang bermasalah.
+function tampilkanError(data) {
+    const kotak = document.getElementById('surveyErrors');
+    const daftar = document.getElementById('surveyErrorList');
+
+    daftar.innerHTML = '';
+
+    const pesan = data.errors
+        ? Object.values(data.errors).flat()
+        : [data.message || 'Terjadi kesalahan saat mengirim survey'];
+
+    pesan.forEach(function (teks) {
+        const li = document.createElement('li');
+        li.textContent = teks;
+        daftar.appendChild(li);
+    });
+
+    kotak.style.display = 'block';
+    kotak.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 document.getElementById('surveyForm').addEventListener('submit', function(e) {
     e.preventDefault();
+
+    document.getElementById('surveyErrors').style.display = 'none';
     
     // Show loading state
     const submitBtn = this.querySelector('.btn-submit');
@@ -535,15 +587,14 @@ document.getElementById('surveyForm').addEventListener('submit', function(e) {
                 submitBtn.disabled = false;
             }, 5000);
         } else {
-            // Show error message
-            alert(data.message || 'Terjadi kesalahan saat mengirim survey');
+            tampilkanError(data);
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('Terjadi kesalahan saat mengirim survey. Silakan coba lagi.');
+        tampilkanError({ message: 'Terjadi kesalahan saat mengirim survey. Silakan coba lagi.' });
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
     });

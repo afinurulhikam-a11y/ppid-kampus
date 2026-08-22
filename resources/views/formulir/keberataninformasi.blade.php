@@ -6,7 +6,7 @@
 
 <section class="features">
     <div class="features-container">
-        <h2 class="section-title">FORMULIR PERNYATAAN KEBERATAN ATAS PERMOHONAN INFORMASI</h2>
+        <h1 class="section-title">FORMULIR PERNYATAAN KEBERATAN ATAS PERMOHONAN INFORMASI</h1>
         <p class="section-subtitle">Silakan isi formulir di bawah ini untuk mengajukan pernyataan keberatan atas permohonan informasi</p>
         
         @if(session('success'))
@@ -37,12 +37,12 @@
                 @csrf
                 
                 <div class="form-section">
-                    <h3 class="form-section-title">A. INFORMASI PENGAJUAN KEBERATAN</h3>
+                    <h2 class="form-section-title">A. INFORMASI PENGAJUAN KEBERATAN</h2>
                     
                     <div class="info-box-helper" style="background: #e3f2fd; border-left: 4px solid #2196F3; padding: 16px; margin-bottom: 24px; border-radius: 8px;">
-                        <h4 style="color: #1976D2; margin: 0 0 8px 0; font-size: 14px; display: flex; align-items: center; gap: 8px;">
+                        <h3 style="color: #1976D2; margin: 0 0 8px 0; font-size: 14px; display: flex; align-items: center; gap: 8px;">
                             <i class="fas fa-info-circle"></i> Cara Mengisi Form Keberatan
-                        </h4>
+                        </h3>
                         <p style="margin: 0; font-size: 13px; color: #555; line-height: 1.8;">
                             <strong>Nomor Pendaftaran Permohonan Informasi:</strong> Isi dengan nomor permintaan informasi yang <strong>sebelumnya pernah ditolak/tidak dipenuhi</strong> (format: REQ-202601-000001). Cek email konfirmasi permintaan Anda sebelumnya.
                             <br><br>
@@ -72,7 +72,7 @@
                         <textarea id="tujuan_penggunaan" name="tujuan_penggunaan" class="form-textarea" rows="3" placeholder="Jelaskan tujuan penggunaan informasi"></textarea>
                     </div>
 
-                    <h4 class="form-subsection-title">Identitas Pemohon</h4>
+                    <h3 class="form-subsection-title">Identitas Pemohon</h3>
                     
                     <div class="form-group">
                         <label for="nama" class="form-label">Nama <span class="required">*</span></label>
@@ -101,7 +101,7 @@
                         <small style="display: block; margin-top: 6px; color: #666;">Email ini dipakai untuk melacak status keberatan Anda di halaman Lacak Permohonan.</small>
                     </div>
 
-                    <h4 class="form-subsection-title">Identitas Kuasa Pemohon <span style="font-weight: normal; font-size: 12px;">(opsional)</span></h4>
+                    <h3 class="form-subsection-title">Identitas Kuasa Pemohon <span style="font-weight: normal; font-size: 12px;">(opsional)</span></h3>
                     
                     <div class="form-group">
                         <label for="nama_kuasa" class="form-label">Nama Kuasa</label>
@@ -120,7 +120,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h3 class="form-section-title">B. ALASAN PENGAJUAN KEBERATAN</h3>
+                    <h2 class="form-section-title">B. ALASAN PENGAJUAN KEBERATAN</h2>
                     
                     <div class="form-group">
                         <label class="form-label">Pilih alasan pengajuan keberatan <span class="required">*</span></label>
@@ -158,7 +158,7 @@
                 </div>
 
                 <div class="form-section">
-                    <h3 class="form-section-title">C. HARI/TANGGAL TANGGAPAN ATAS KEBERATAN AKAN DIBERIKAN</h3>
+                    <h2 class="form-section-title">C. HARI/TANGGAL TANGGAPAN ATAS KEBERATAN AKAN DIBERIKAN</h2>
                     
                     <div class="form-group">
                         <label for="tanggal_tanggapan" class="form-label">
@@ -402,7 +402,7 @@
 }
 </style>
 
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
 // Prevent double submission
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.querySelector('.info-request-form');

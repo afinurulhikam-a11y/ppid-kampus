@@ -33,8 +33,7 @@
     <meta name="twitter:description" content="{{ $deskripsiHalaman }}">
     <meta name="twitter:image" content="{{ $gambarHalaman }}">
 
-    {{-- Dibuat dari logo Polines. Ganti dengan lambang resmi berbentuk persegi
-         bila tersedia, agar terbaca jelas pada ukuran kecil. --}}
+    {{-- Lambang resmi Polines, dipotong dari logo di public/assets. --}}
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" href="{{ asset('favicon-32.png') }}" sizes="32x32">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -43,9 +42,14 @@
     @stack('styles')
 </head>
 <body>
+    {{-- Menu situs ini panjang. Tanpa tautan lompat, pengguna keyboard dan
+         pembaca layar harus menelusuri seluruh menu di setiap halaman sebelum
+         sampai ke isinya. --}}
+    <a href="#konten-utama" class="skip-link">Lompat ke konten utama</a>
+
     <div id="site-shell">
         @include('partials.header')
-        <main>@yield('content')</main>
+        <main id="konten-utama" tabindex="-1">@yield('content')</main>
         @include('partials.footer')
     </div>
     @include('components.accessibility')

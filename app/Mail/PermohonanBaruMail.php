@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
@@ -12,7 +13,7 @@ use Illuminate\Queue\SerializesModels;
  * Pemberitahuan ke petugas PPID bahwa ada permohonan baru masuk. Dipakai baik
  * oleh permintaan informasi maupun pernyataan keberatan.
  */
-class PermohonanBaruMail extends Mailable
+class PermohonanBaruMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 

@@ -27,6 +27,12 @@
         <env name="DB_DATABASE" value=":memory:"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
+        <!-- reCAPTCHA dimatikan untuk seluruh test supaya hasilnya tidak
+             bergantung pada ada tidaknya kunci di .env masing-masing orang.
+             Test yang memang menguji reCAPTCHA menyalakannya sendiri lewat
+             config() di dalam test. -->
+        <env name="RECAPTCHA_SITE_KEY" value=""/>
+        <env name="RECAPTCHA_SECRET" value=""/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>

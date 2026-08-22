@@ -34,6 +34,11 @@ class PermintaanInformasi extends Model
     ];
 
     protected $casts = [
+        // NIK dienkripsi saat disimpan dan dibuka kembali saat dibaca. Karena
+        // hasil enkripsi selalu berbeda, kolom ini tidak bisa dicari atau
+        // difilter lewat query - jangan menambahkannya sebagai kolom
+        // searchable di panel admin.
+        'nik' => 'encrypted',
         'replied_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',

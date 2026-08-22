@@ -34,15 +34,6 @@ class PermintaanInformasiController extends Controller
         ], [
             'nik.digits' => 'Nomor KTP/NIK harus terdiri dari 16 angka.',
             'telepon.regex' => 'Nomor telepon hanya boleh berisi angka, spasi, dan tanda + ( ) - .',
-        ], [
-            'rincian_informasi' => 'rincian informasi',
-            'tujuan' => 'tujuan penggunaan',
-            'nik' => 'nomor KTP/NIK',
-            'nama_lembaga' => 'nama lembaga',
-            'jabatan_pemohon' => 'jabatan pemohon',
-            'pengguna_informasi' => 'pengguna informasi',
-            'cara_memperoleh' => 'cara memperoleh informasi',
-            'format_informasi' => 'format informasi',
         ]);
 
         unset($validated['recaptcha_token']);

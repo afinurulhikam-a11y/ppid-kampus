@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center;">{{ strtoupper(__('messages.info_berkala.title')) }}</h2>
+        <h1 class="section-title" style="text-align:center;">{{ strtoupper(__('messages.info_berkala.title')) }}</h1>
 
         <div class="content-section">
             <div class="table-responsive">

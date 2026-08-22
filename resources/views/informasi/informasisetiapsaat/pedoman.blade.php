@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Pedoman pengelolaan Organisasi, Administrasi, Personil dan Keuangan</h2>
+        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 40px;">Pedoman pengelolaan Organisasi, Administrasi, Personil dan Keuangan</h1>
 
         <div class="content-section">
             <div class="table-responsive" style="max-width: 900px; margin: 0 auto;">

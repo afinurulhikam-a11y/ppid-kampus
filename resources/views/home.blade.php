@@ -24,7 +24,7 @@
             <div class="features-grid">
                 <div class="feature-card">
                     <div class="feature-icon">📋</div>
-                    <h3>Informasi Berkala</h3>
+                    <h3>Informasi Berkala</h2>
                     <p>Akses informasi yang wajib disediakan dan diumumkan secara berkala sesuai ketentuan peraturan perundang-undangan.</p>
                 </div>
                 
@@ -84,11 +84,11 @@
                     <div class="news-content">
                         <div class="news-meta">
                             <span class="news-date">
-                                <i class="far fa-calendar"></i> 
+                                <i class="fas fa-calendar"></i> 
                                 {{ $item->published_at->format('d F Y') }}
                             </span>
                         </div>
-                        <h3 class="news-title">{{ $item->title }}</h3>
+                        <h2 class="news-title">{{ $item->title }}</h3>
                         <p class="news-excerpt">{{ Str::limit(strip_tags($item->content), 100) }}</p>
                         <a href="{{ url(app()->getLocale() . '/publikasi/berita/' . $item->id) }}" class="news-link">
                             Baca Selengkapnya <i class="fas fa-chevron-right"></i>

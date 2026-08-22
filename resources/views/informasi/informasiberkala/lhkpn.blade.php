@@ -7,7 +7,7 @@
 <section class="features">
     <div class="features-container">
 
-        <h2 class="section-title" style="text-align:center; color:#0099cc;">{{ __('messages.lhkpn.title') }}</h2>
+        <h1 class="section-title" style="text-align:center; color:#0099cc;">{{ __('messages.lhkpn.title') }}</h1>
 
         <div class="content-section">
             <h4 style="text-align:center; font-size: 16px; font-weight: 600; margin: 16px 0 32px 0;">{{ __('messages.lhkpn.subtitle') }}</h4>

@@ -6,7 +6,7 @@
 
 <section class="features">
     <div class="features-container">
-        <h2 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">Berita PPID</h2>
+        <h1 class="section-title" style="text-align:center; color:#03428B; margin-bottom: 16px;">Berita PPID</h1>
         <p class="section-subtitle" style="text-align:center; font-size: 15px; color: #555; margin: 0 auto 40px auto; max-width: 800px; line-height: 1.6;">
             Temukan informasi terkini seputar kegiatan dan layanan PPID Politeknik Negeri Semarang
         </p>
@@ -20,6 +20,8 @@
                         <input 
                             type="text" 
                             name="search" 
+                            id="search"
+                            aria-label="Cari berita"
                             class="search-input" 
                             placeholder="Cari berita..." 
                             value="{{ request('search') }}">
@@ -47,7 +49,7 @@
                                 </div>
                             </div>
                             <div class="news-content">
-                                <h3 class="news-title">{{ $item->title }}</h3>
+                                <h2 class="news-title">{{ $item->title }}</h2>
                                 <p class="news-excerpt">{{ Str::limit(strip_tags($item->content), 150) }}</p>
                                 <div class="news-meta">
                                     <span class="news-author">

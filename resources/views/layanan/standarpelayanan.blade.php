@@ -23,7 +23,7 @@
         <div class="section-block">
             <h2 class="section-heading">Standar Pelayanan Publik</h2>
             <div class="pdf-viewer-container">
-                <iframe 
+                <iframe title="Standar Pelayanan Informasi Publik (PDF)" 
                     src="{{ asset('assets/documents/SPP Polines 2021.pdf') }}" 
                     width="100%" 
                     height="800px"
@@ -174,7 +174,7 @@
 }
 </style>
 
-<script>
+<script nonce="{{ Vite::cspNonce() }}">
 // Fallback for browsers that don't support PDF viewing
 document.addEventListener('DOMContentLoaded', function() {
     const iframe = document.querySelector('.pdf-viewer-container iframe');
