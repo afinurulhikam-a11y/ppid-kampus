@@ -61,7 +61,21 @@ di-hosting di tempat lain.
 Di Railway: *New Project* → *Deploy from GitHub repo* → pilih repo ini. Lalu
 tambahkan database dengan *New* → *Database* → *MySQL*.
 
-**2. Isi environment variables**
+**2. Siapkan APP_KEY**
+
+```bash
+php artisan key:generate --show
+```
+
+Salin hasilnya untuk dipakai di langkah berikutnya.
+
+**Bila nanti berencana memindahkan isi database lokal ke Railway, pakai
+`APP_KEY` yang sama persis dengan `.env` lokal.** NIK pemohon disimpan
+terenkripsi dengan kunci itu; kunci yang berbeda membuat NIK pada data lama
+tidak bisa dibaca lagi, dan tidak ada cara memulihkannya. Bila memulai dengan
+database kosong, kunci baru tidak masalah.
+
+**3. Isi environment variables**
 
 Buka service aplikasi → tab *Variables*. Nilai `${{MySQL.*}}` merujuk otomatis
 ke database yang tadi dibuat, jadi salin apa adanya:
@@ -96,20 +110,31 @@ RECAPTCHA_SECRET=
 RECAPTCHA_MIN_SCORE=0.5
 
 PPID_EMAIL=
+MAIL_MAILER=log
+MAIL_FROM_ADDRESS=ppid@polines.ac.id
+MAIL_FROM_NAME=PPID Polines
+```
+
+`MAIL_MAILER=log` dipakai selama pengembangan: email tidak dikirim ke mana
+pun, hanya dicatat ke log. Permohonan tetap tersimpan dan pemohon tetap
+menerima nomor registrasinya di layar, jadi seluruh alur bisa diuji tanpa
+SMTP. Isi email hanya muncul di log bila `LOG_LEVEL=debug`.
+
+Bila nanti sudah ada SMTP, ganti menjadi:
+
+```
 MAIL_MAILER=smtp
 MAIL_HOST=
 MAIL_PORT=587
 MAIL_USERNAME=
 MAIL_PASSWORD=
-MAIL_FROM_ADDRESS=ppid@polines.ac.id
-MAIL_FROM_NAME=PPID Polines
 ```
 
 `SESSION_DRIVER=database` dipilih, bukan `file`: sesi yang disimpan sebagai
 berkas ikut hilang setiap kontainer dibuat ulang, dan admin akan terlempar
 keluar dari panel. Tabelnya sudah dibuat oleh migration bawaan.
 
-**3. Pasang volume untuk gambar berita**
+**4. Pasang volume untuk gambar berita**
 
 Gambar yang diunggah lewat panel admin disimpan ke disk, bukan ke database.
 Tanpa volume, gambar hilang setiap kali deploy ulang.
@@ -120,14 +145,14 @@ Di service aplikasi: *New* → *Volume*, lalu pasang di
 /var/www/html/storage/app/public
 ```
 
-**4. Ambil domain**
+**5. Ambil domain**
 
 *Settings* → *Networking* → *Generate Domain*. Railway memberi alamat
 `*.up.railway.app` lengkap dengan HTTPS. Isikan alamat itu ke `APP_URL`,
 lalu tambahkan juga ke daftar domain di
 <https://www.google.com/recaptcha/admin> agar formulir bisa dikirim.
 
-**5. Buat akun admin**
+**6. Buat akun admin**
 
 Setelah deploy pertama berhasil, jalankan lewat Railway CLI:
 
@@ -138,7 +163,7 @@ railway run php artisan ppid:set-role email@polines.ac.id admin
 
 Akun berikutnya bisa dibuat dari panel, di menu *Akun Petugas*.
 
-**6. Periksa**
+**7. Periksa**
 
 ```bash
 railway run php artisan ppid:cek-recaptcha
@@ -157,7 +182,7 @@ konfigurasi, lalu memeriksa reCAPTCHA. Log pemeriksaan itu muncul di tab
 #### Catatan
 
 - **Email butuh SMTP dari luar.** Railway tidak menyediakannya. Brevo punya
-  kuota gratis 300 email/hari, cukup untuk PPID. Selama `MAIL_*` kosong,
+  kuota gratis 300 email/hari, cukup untuk PPID. Dengan `MAIL_MAILER=log`,
   permohonan tetap tersimpan dan tetap terlihat di panel admin — hanya
   emailnya yang tidak terkirim.
 - **Data lama tidak ikut pindah.** Migration hanya membuat struktur tabel.
