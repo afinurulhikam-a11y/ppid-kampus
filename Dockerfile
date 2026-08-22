@@ -39,7 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         pdo_mysql \
         bcmath \
         opcache \
-    && apt-get purge -y --auto-remove \
+    && apt-get purge -y --auto-remove libicu-dev libzip-dev libxml2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # Pengaturan PHP untuk produksi
@@ -54,7 +54,14 @@ RUN { \
         echo 'memory_limit=256M'; \
     } > /usr/local/etc/php/conf.d/ppid.ini
 
-RUN a2enmod rewrite headers
+# Image php:*-apache memakai mod_php yang mensyaratkan MPM prefork.
+# Pemasangan paket lewat apt di atas ikut mengaktifkan mpm_event, dan Apache
+# menolak jalan bila dua MPM aktif bersamaan:
+#   AH00534: apache2: Configuration error: More than one MPM loaded.
+# a2dismod mengembalikan status bukan-nol bila modulnya memang belum aktif,
+# jadi kegagalannya diabaikan.
+RUN a2dismod mpm_event mpm_worker 2>/dev/null || true; \
+    a2enmod mpm_prefork rewrite headers
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 

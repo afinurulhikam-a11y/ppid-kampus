@@ -194,6 +194,7 @@ dipakai sebelum mencoba menyambung, jadi penyebabnya biasanya langsung terbaca.
 | `Alamat database menunjuk ke dalam kontainer ini sendiri` | `DB_URL` kosong atau nama service pada referensinya tidak cocok |
 | `Database tidak menjawab setelah 60 detik` | Service database belum berjalan, atau kredensialnya salah |
 | `APP_KEY belum diisi` | Variabel `APP_KEY` belum ditambahkan |
+| `More than one MPM loaded` | Dua MPM Apache aktif bersamaan; Dockerfile memastikan hanya `mpm_prefork` |
 | `Healthcheck failed` tanpa pesan lain | Lihat log tepat di atasnya; kontainer berhenti sebelum Apache sempat jalan |
 
 #### Catatan
