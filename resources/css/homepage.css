@@ -58,7 +58,11 @@ body.menu-open {
     position: absolute;
     top: 0; left: 0;
     width: 100%; height: 100%;
-    background-image: url('../assets/bg-polines.jpg');
+    /* Berkas ini dilayani langsung dari public/assets, bukan lewat Vite.
+       Jangan diubah ke jalur relatif '../assets/...': folder resources/assets
+       sudah tidak ada, sehingga Vite gagal menyalin gambarnya saat build dan
+       latar hero berubah menjadi gradien gelap kosong. */
+    background-image: url('/assets/bg-polines.jpg');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
