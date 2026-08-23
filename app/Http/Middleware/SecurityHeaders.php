@@ -79,7 +79,10 @@ class SecurityHeaders
             "img-src 'self' data:",
             "font-src 'self' data:",
             "connect-src 'self'",
-            "frame-src {$recaptcha}",
+            // 'self' diperlukan: halaman informasi menyematkan berkas PDF milik
+            // situs sendiri lewat <iframe>. Tanpa ini peramban memblokir seluruh
+            // penampil PDF dan pengunjung hanya melihat tombol unduh.
+            "frame-src 'self' {$recaptcha}",
             "frame-ancestors 'self'",
             "base-uri 'self'",
             "form-action 'self'",

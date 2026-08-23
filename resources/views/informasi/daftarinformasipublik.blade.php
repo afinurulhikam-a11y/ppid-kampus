@@ -153,17 +153,10 @@ document.addEventListener('DOMContentLoaded', function() {
         fallback.style.display = 'block';
     });
     
-    // Timeout fallback
-    setTimeout(function() {
-        try {
-            if (iframe.contentDocument === null) {
-                iframe.style.display = 'none';
-                fallback.style.display = 'block';
-            }
-        } catch (e) {
-            // Cross-origin error means PDF is loading from external source
-        }
-    }, 3000);
+    // Catatan: jangan menambahkan pemeriksaan iframe.contentDocument di sini.
+    // Chrome selalu mengembalikan null untuk penampil PDF meskipun berkasnya
+    // tampil normal, sehingga pemeriksaan seperti itu justru menyembunyikan
+    // PDF yang sebenarnya berhasil dimuat.
 });
 </script>
 @endsection
